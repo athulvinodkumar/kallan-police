@@ -51,6 +51,7 @@ export interface RoundPlayerAssignment {
   isKallan: boolean;
   eliminatedAsWrongPolice: boolean;
   hasPeeked: boolean;
+  jesterBaitBonus?: number;
 }
 
 export interface RoundHistoryEntry {
@@ -86,10 +87,18 @@ export interface RoundOutcome {
   kallanScoringMode: KallanScoringMode;
 }
 
+export interface PlayerMatchStats {
+  correctCatches: number;
+  wrongGuesses: number;
+  kallanEscapes: number;
+  timesFalselyAccused: number;
+}
+
 export interface GameSettings {
   musicEnabled: boolean;
   musicVolume: number;
   sfxEnabled: boolean;
   sfxVolume: number;
   animationsEnabled: boolean;
+  malayalamLabels: boolean;
 }

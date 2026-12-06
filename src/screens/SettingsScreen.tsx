@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { IndieHeader, IndieShell } from '../components/IndieUI';
 import { GameSettings } from '../types/game';
 import { soundEngine } from '../utils/audio';
 
@@ -19,7 +20,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 }) => {
   const [resetMessageVisible, setResetMessageVisible] = useState(false);
 
-  const toggleSwitch = (key: 'musicEnabled' | 'sfxEnabled' | 'animationsEnabled') => {
+  const toggleSwitch = (
+    key: 'musicEnabled' | 'sfxEnabled' | 'animationsEnabled' | 'malayalamLabels'
+  ) => {
     soundEngine.playTap();
     onUpdateSettings({
       ...settings,
@@ -35,36 +38,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col justify-between relative border-x border-outline-variant">
-      {/* Header */}
-      <header className="px-page-margin pt-5 pb-3 flex items-center gap-3 border-b border-outline-variant">
-        <button
-          type="button"
-          onClick={() => {
-            soundEngine.playTap();
-            onBack();
-          }}
-          aria-label="Back to Main Menu"
-          className="w-11 h-11 shrink-0 bg-surface-container-low text-on-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] active:translate-y-[1px] active:shadow-none inline-flex items-center justify-center cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-            arrow_back
-          </span>
-        </button>
-        <div>
-          <h1 className="font-headline text-headline-lg-mobile text-on-surface uppercase leading-none">
-            Settings
-          </h1>
-          <p className="font-body text-body-md text-on-surface-variant mt-0.5">
-            Audio, motion &amp; rules
-          </p>
-        </div>
-      </header>
+    <IndieShell variant="sky">
+      <IndieHeader
+        title="Settings"
+        subtitle="Audio, motion & rules"
+        onBack={() => {
+          soundEngine.playTap();
+          onBack();
+        }}
+        backLabel="Back to Main Menu"
+      />
 
       {/* Settings Controls */}
-      <main className="flex-1 px-page-margin py-5 flex flex-col gap-4">
+      <main className="flex-1 px-page-margin py-4 flex flex-col gap-4">
         {/* Audio Toggles & Sliders */}
-        <section className="bg-surface-container-low border-2 border-dark-ink rounded-xl p-4 shadow-[0_3px_0_#302D26] flex flex-col gap-4">
+        <section className="indie-card p-4 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
             <div>
               <span className="font-title text-title-md text-on-surface block">
@@ -176,30 +164,59 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
         </section>
 
-        {/* Animation Toggle */}
-        <section className="bg-surface-container-low border-2 border-dark-ink rounded-xl p-4 shadow-[0_3px_0_#302D26] flex items-center justify-between gap-3">
-          <div>
-            <span className="font-title text-title-md text-on-surface block">
-              Card &amp; Screen Animations
-            </span>
-            <span className="font-body text-body-md text-on-surface-variant block">
-              Spring physics &amp; celebration effects
-            </span>
+        {/* Animation & Language Toggles */}
+        <section className="indie-card p-4 flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <span className="font-title text-title-md text-on-surface block">
+                Card &amp; Screen Animations
+              </span>
+              <span className="font-body text-body-md text-on-surface-variant block">
+                Spring physics &amp; celebration effects
+              </span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.animationsEnabled}
+              aria-label="Animations"
+              onClick={() => toggleSwitch('animationsEnabled')}
+              className={`w-14 h-8 shrink-0 rounded-full border-2 border-dark-ink p-0.5 flex items-center transition-colors cursor-pointer ${
+                settings.animationsEnabled
+                  ? 'bg-primary justify-end'
+                  : 'bg-surface-container-high justify-start'
+              }`}
+            >
+              <span className="w-6 h-6 rounded-full bg-surface-container-low border-2 border-dark-ink block" />
+            </button>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={settings.animationsEnabled}
-            aria-label="Animations"
-            onClick={() => toggleSwitch('animationsEnabled')}
-            className={`w-14 h-8 shrink-0 rounded-full border-2 border-dark-ink p-0.5 flex items-center transition-colors cursor-pointer ${
-              settings.animationsEnabled
-                ? 'bg-primary justify-end'
-                : 'bg-surface-container-high justify-start'
-            }`}
-          >
-            <span className="w-6 h-6 rounded-full bg-surface-container-low border-2 border-dark-ink block" />
-          </button>
+
+          <hr className="border-outline-variant" />
+
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <span className="font-title text-title-md text-on-surface block">
+                Malayalam Script Accents
+              </span>
+              <span className="font-body text-body-md text-on-surface-variant block">
+                Show <span className="font-malayalam">കള്ളനും പോലീസും</span> labels
+              </span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.malayalamLabels}
+              aria-label="Malayalam Script Accents"
+              onClick={() => toggleSwitch('malayalamLabels')}
+              className={`w-14 h-8 shrink-0 rounded-full border-2 border-dark-ink p-0.5 flex items-center transition-colors cursor-pointer ${
+                settings.malayalamLabels
+                  ? 'bg-primary justify-end'
+                  : 'bg-surface-container-high justify-start'
+              }`}
+            >
+              <span className="w-6 h-6 rounded-full bg-surface-container-low border-2 border-dark-ink block" />
+            </button>
+          </div>
         </section>
 
         {/* How to Play & Reset */}
@@ -210,7 +227,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               soundEngine.playTap();
               onOpenHowToPlay();
             }}
-            className="w-full min-h-[48px] px-4 bg-surface-container-low border-2 border-dark-ink rounded-md shadow-[0_2px_0_#302D26] active:translate-y-[1px] flex items-center justify-between cursor-pointer"
+            className="w-full min-h-[48px] px-4 bg-surface-container-low indie-btn flex items-center justify-between cursor-pointer"
           >
             <span className="font-title text-title-md text-on-surface">
               How to Play
@@ -223,7 +240,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="w-full min-h-[48px] px-4 bg-error-container text-on-error-container border-2 border-dark-ink rounded-md shadow-[0_2px_0_#302D26] active:translate-y-[1px] flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
+            className="w-full min-h-[48px] px-4 bg-error-container text-on-error-container indie-btn flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               restart_alt
@@ -240,18 +257,18 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       </main>
 
       {/* Bottom Done Button */}
-      <footer className="px-page-margin py-4 border-t-2 border-dark-ink bg-surface">
+      <footer className="px-page-margin py-4 border-t-[3px] border-dark-ink bg-surface-container-low">
         <button
           type="button"
           onClick={() => {
             soundEngine.playTap();
             onBack();
           }}
-          className="w-full min-h-[52px] px-6 py-3 bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_4px_0_#302D26] active:translate-y-[2px] inline-flex items-center justify-center font-label text-label-lg uppercase tracking-wider cursor-pointer"
+          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center font-display text-[19px] tracking-wide cursor-pointer"
         >
           Save &amp; Back
         </button>
       </footer>
-    </div>
+    </IndieShell>
   );
 };

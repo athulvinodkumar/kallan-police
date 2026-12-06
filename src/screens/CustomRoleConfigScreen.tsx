@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { GameImage } from '../components/GameImage';
+import { IndieHeader, IndieShell } from '../components/IndieUI';
 import {
   CITIZEN_ROLE_PRESETS,
   CitizenRolePreset,
@@ -164,31 +165,16 @@ export const CustomRoleConfigScreen: React.FC<CustomRoleConfigScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col relative border-x border-outline-variant">
-      {/* Header */}
-      <header className="px-page-margin pt-5 pb-3 flex items-center gap-3 border-b border-outline-variant">
-        <button
-          type="button"
-          onClick={() => {
-            soundEngine.playTap();
-            onBack();
-          }}
-          aria-label="Back to Player Setup"
-          className="w-11 h-11 shrink-0 bg-surface-container-low text-on-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] active:translate-y-[1px] active:shadow-none inline-flex items-center justify-center cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-            arrow_back
-          </span>
-        </button>
-        <div>
-          <h1 className="font-headline text-headline-lg-mobile text-on-surface uppercase leading-none">
-            Customise Roles
-          </h1>
-          <p className="font-body text-body-md text-on-surface-variant mt-0.5">
-            Points, colours &amp; Citizen role types
-          </p>
-        </div>
-      </header>
+    <IndieShell variant="sky">
+      <IndieHeader
+        title="Chit Roles"
+        subtitle="Points, colours & Citizen role types"
+        onBack={() => {
+          soundEngine.playTap();
+          onBack();
+        }}
+        backLabel="Back to Player Setup"
+      />
 
       {/* Scrollable Role Cards */}
       <main className="flex-1 overflow-y-auto px-page-margin py-4 pb-28 flex flex-col gap-5">
@@ -685,18 +671,18 @@ export const CustomRoleConfigScreen: React.FC<CustomRoleConfigScreenProps> = ({
       </main>
 
       {/* Bottom Fixed CTA */}
-      <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t-2 border-dark-ink px-page-margin py-3.5 z-20">
+      <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface-container-low/95 border-t-[3px] border-dark-ink px-page-margin py-3.5 z-20">
         <button
           type="button"
           onClick={handleSave}
-          className="w-full min-h-[52px] px-6 py-3 bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_4px_0_#302D26] active:translate-y-[2px] active:shadow-[0_2px_0_#302D26] inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase tracking-wider cursor-pointer"
+          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
         >
-          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
             check
           </span>
-          <span>Save Roles</span>
+          <span>Save Roles!</span>
         </button>
       </footer>
-    </div>
+    </IndieShell>
   );
 };

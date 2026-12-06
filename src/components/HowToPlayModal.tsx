@@ -1,4 +1,5 @@
 import React from 'react';
+import { CornerFlourishes, KasavuDivider } from './TraditionalMotifs';
 import { soundEngine } from '../utils/audio';
 
 interface HowToPlayModalProps {
@@ -16,7 +17,7 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-dark-ink/60 flex items-end sm:items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-dark-ink/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="howToPlayTitle"
@@ -24,16 +25,17 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="w-full max-w-[390px] bg-surface-container-low border-2 border-dark-ink rounded-xl p-5 shadow-[0_6px_0_#302D26] animate-surface-enter">
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 id="howToPlayTitle" className="font-headline text-headline-sm text-on-surface">
+      <div className="relative w-full max-w-[390px] indie-card p-5 animate-surface-enter">
+        <CornerFlourishes />
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <h2 id="howToPlayTitle" className="font-display text-[22px] text-on-surface">
             How to Play
           </h2>
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close rules"
-            className="w-11 h-11 rounded-DEFAULT border-2 border-dark-ink bg-surface text-on-surface flex items-center justify-center active:translate-y-[1px] transition-transform duration-press-tactile"
+            className="w-10 h-10 bg-surface text-on-surface indie-btn flex items-center justify-center cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               close
@@ -41,14 +43,16 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
           </button>
         </div>
 
-        <ol className="flex flex-col gap-2.5 text-body-md text-on-surface-variant mb-4">
-          <li>
-            <strong className="text-on-surface">1. Pass the phone:</strong> Each player swipes up
-            their card in secret to see if they are Police, Kallan, or Citizen.
+        <KasavuDivider className="mb-3" />
+
+        <ol className="flex flex-col gap-3 text-body-md text-on-surface-variant mb-5">
+          <li className="indie-row-divider pb-2">
+            <strong className="text-on-surface">1. Pass the phone:</strong> Each player unlocks
+            and peeks their secret card to see if they are Police, Kallan, or Citizen.
           </li>
-          <li>
-            <strong className="text-on-surface">2. Investigate:</strong> The Police reveals
-            themselves and accuses who they think the Kallan is before time runs out.
+          <li className="indie-row-divider pb-2">
+            <strong className="text-on-surface">2. Investigate:</strong> The Police steps
+            forward and accuses who they think the Kallan is before time runs out!
           </li>
           <li>
             <strong className="text-on-surface">3. Score points:</strong> Catch the Kallan to win
@@ -59,9 +63,9 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
         <button
           type="button"
           onClick={handleClose}
-          className="w-full min-h-[48px] bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] active:shadow-[0_1px_0_#302D26] transition-transform duration-press-tactile font-label text-label-lg uppercase tracking-wider"
+          className="w-full min-h-[50px] bg-primary text-on-primary indie-btn font-display text-[18px] tracking-wide cursor-pointer"
         >
-          Got It
+          Got It!
         </button>
       </div>
     </div>

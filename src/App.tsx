@@ -15,6 +15,7 @@ import { WrongGuessTransferScreen } from './screens/WrongGuessTransferScreen';
 import {
   GameSettings,
   Player,
+  PlayerMatchStats,
   RoleConfig,
   RoundHistoryEntry,
   RoundOutcome,
@@ -33,6 +34,7 @@ import {
 } from './utils/gameLogic';
 
 const SETTINGS_STORAGE_KEY = 'kallan_police_settings_v1';
+const ROSTER_STORAGE_KEY = 'kallan_police_roster_v1';
 
 function loadSavedSettings(): GameSettings {
   try {
@@ -46,9 +48,32 @@ function loadSavedSettings(): GameSettings {
       sfxVolume: parsed.sfxVolume ?? DEFAULT_SETTINGS.sfxVolume,
       animationsEnabled:
         parsed.animationsEnabled ?? DEFAULT_SETTINGS.animationsEnabled,
+      malayalamLabels:
+        parsed.malayalamLabels ?? DEFAULT_SETTINGS.malayalamLabels,
     };
   } catch {
     return DEFAULT_SETTINGS;
+  }
+}
+
+function loadSavedPlayers(): Player[] {
+  try {
+    const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+    if (!raw) return createInitialPlayers();
+    const parsed = JSON.parse(raw) as { name?: string; avatarIndex?: number }[];
+    if (!Array.isArray(parsed) || parsed.length < 3 || parsed.length > 12) {
+      return createInitialPlayers();
+    }
+    return parsed.map((p, idx) => ({
+      id: `p-${idx + 1}`,
+      name: typeof p.name === 'string' && p.name.trim() ? p.name.trim() : `Player ${idx + 1}`,
+      avatarIndex: typeof p.avatarIndex === 'number' ? p.avatarIndex : idx,
+      totalScore: 0,
+      lastRoundDelta: 0,
+      lastRoundNote: '',
+    }));
+  } catch {
+    return createInitialPlayers();
   }
 }
 
@@ -57,7 +82,7 @@ export default function App() {
   const [settings, setSettings] = useState<GameSettings>(loadSavedSettings);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
 
-  const [players, setPlayers] = useState<Player[]>(createInitialPlayers);
+  const [players, setPlayers] = useState<Player[]>(loadSavedPlayers);
   const [roles, setRoles] = useState<RoleConfig[]>(createDefaultRoles);
   const [totalRounds, setTotalRounds] = useState<number>(5);
   const [timerSeconds, setTimerSeconds] = useState<number>(45);
@@ -73,6 +98,7 @@ export default function App() {
   const [transferInfo, setTransferInfo] = useState<TransferInfo | null>(null);
   const [roundOutcome, setRoundOutcome] = useState<RoundOutcome | null>(null);
   const [history, setHistory] = useState<RoundHistoryEntry[]>([]);
+  const [matchStats, setMatchStats] = useState<Record<string, PlayerMatchStats>>({});
 
   useEffect(() => {
     soundEngine.updateSettings(settings);
@@ -82,6 +108,38 @@ export default function App() {
       // Ignore storage errors in restricted environments
     }
   }, [settings]);
+
+  useEffect(() => {
+    try {
+      const roster = players.map((p) => ({
+        name: p.name,
+        avatarIndex: p.avatarIndex,
+      }));
+      localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(roster));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [players]);
+
+  const toggleQuickMusic = () => {
+    soundEngine.playTap();
+    setSettings((prev) => ({ ...prev, musicEnabled: !prev.musicEnabled }));
+  };
+
+  const bumpStat = (playerId: string, key: keyof PlayerMatchStats) => {
+    setMatchStats((prev) => {
+      const curr = prev[playerId] ?? {
+        correctCatches: 0,
+        wrongGuesses: 0,
+        kallanEscapes: 0,
+        timesFalselyAccused: 0,
+      };
+      return {
+        ...prev,
+        [playerId]: { ...curr, [key]: curr[key] + 1 },
+      };
+    });
+  };
 
   // Unlock Web Audio BGM on the user's first interaction anywhere in the app
   useEffect(() => {
@@ -142,6 +200,7 @@ export default function App() {
     }));
     setPlayers(cleanPlayers);
     setHistory([]);
+    setMatchStats({});
     startRound(1, cleanPlayers);
   };
 
@@ -164,6 +223,7 @@ export default function App() {
     if (!suspectAssignment || !suspectPlayer || !oldPolicePlayer) return;
 
     if (suspectAssignment.isKallan) {
+      bumpStat(activePoliceId, 'correctCatches');
       const { updatedPlayers, outcome } = resolvePoliceVictory(
         players,
         assignments,
@@ -193,12 +253,26 @@ export default function App() {
     }
 
     // Wrong guess: old Police loses points and is cleared from suspect pool
+    bumpStat(activePoliceId, 'wrongGuesses');
+    bumpStat(suspectId, 'timesFalselyAccused');
+
+    const isJesterBait =
+      suspectAssignment.initialRoleName.toLowerCase().includes('jester');
+
     const nextAssignments: Record<string, RoundPlayerAssignment> = {
       ...assignments,
       [activePoliceId]: {
         ...assignments[activePoliceId],
         eliminatedAsWrongPolice: true,
       },
+      ...(isJesterBait
+        ? {
+            [suspectId]: {
+              ...suspectAssignment,
+              jesterBaitBonus: (suspectAssignment.jesterBaitBonus ?? 0) + 300,
+            },
+          }
+        : {}),
     };
     setAssignments(nextAssignments);
 
@@ -208,6 +282,7 @@ export default function App() {
     );
 
     if (remainingSuspectsAfterTransfer.length <= 1) {
+      bumpStat(kallanId, 'kallanEscapes');
       const { updatedPlayers, outcome } = resolveKallanVictory(
         players,
         nextAssignments,
@@ -254,6 +329,7 @@ export default function App() {
   const handleTimeout = (turnElapsed: number) => {
     const totalDuration = roundElapsedSeconds + turnElapsed;
     setRoundElapsedSeconds(totalDuration);
+    bumpStat(kallanId, 'kallanEscapes');
 
     const { updatedPlayers, outcome } = resolveKallanVictory(
       players,
@@ -292,6 +368,7 @@ export default function App() {
       }))
     );
     setHistory([]);
+    setMatchStats({});
     setCurrentRound(1);
     setRoundOutcome(null);
     setTransferInfo(null);
@@ -324,6 +401,7 @@ export default function App() {
     <div className="min-h-screen w-full bg-surface-container">
       {screen === 'MAIN_MENU' && (
         <MainMenuScreen
+          malayalamLabels={settings.malayalamLabels}
           onPlay={() => setScreen('PLAYER_SETUP')}
           onOpenHowToPlay={() => setHowToPlayOpen(true)}
           onOpenSettings={() => setScreen('SETTINGS')}
@@ -336,6 +414,7 @@ export default function App() {
           roles={roles}
           totalRounds={totalRounds}
           onUpdatePlayers={setPlayers}
+          onUpdateRoles={setRoles}
           onUpdateRounds={setTotalRounds}
           onBack={() => setScreen('MAIN_MENU')}
           onOpenRoleConfig={() => setScreen('CUSTOM_ROLE_CONFIG')}
@@ -375,6 +454,7 @@ export default function App() {
           assignments={assignments}
           currentRound={currentRound}
           animationsEnabled={settings.animationsEnabled}
+          malayalamLabels={settings.malayalamLabels}
           onCompleteReveal={() => setScreen('POLICE_INVESTIGATION')}
         />
       )}
@@ -386,6 +466,9 @@ export default function App() {
           assignments={assignments}
           timerSeconds={timerSeconds}
           animationsEnabled={settings.animationsEnabled}
+          musicEnabled={settings.musicEnabled}
+          malayalamLabels={settings.malayalamLabels}
+          onToggleMusic={toggleQuickMusic}
           onAccuse={handleAccuse}
           onTimeout={handleTimeout}
         />
@@ -429,6 +512,9 @@ export default function App() {
           currentRound={currentRound}
           totalRounds={totalRounds}
           history={history}
+          musicEnabled={settings.musicEnabled}
+          malayalamLabels={settings.malayalamLabels}
+          onToggleMusic={toggleQuickMusic}
           onNextAction={handleNextRound}
         />
       )}
@@ -437,6 +523,7 @@ export default function App() {
         <FinalResultsScreen
           players={players}
           totalRounds={totalRounds}
+          matchStats={matchStats}
           onPlayAgain={handlePlayAgain}
           onReturnToMenu={() => setScreen('MAIN_MENU')}
         />

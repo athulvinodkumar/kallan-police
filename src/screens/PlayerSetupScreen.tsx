@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AvatarPickerModal } from '../components/AvatarPickerModal';
 import { GameImage } from '../components/GameImage';
+import { IndieHeader, IndieShell } from '../components/IndieUI';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import {
   getProfileAvatar,
@@ -10,12 +11,14 @@ import {
 } from '../constants/assets';
 import { Player, RoleConfig } from '../types/game';
 import { soundEngine } from '../utils/audio';
+import { createDefaultRoles, createRajaMantriRoles } from '../utils/gameLogic';
 
 interface PlayerSetupScreenProps {
   players: Player[];
   roles: RoleConfig[];
   totalRounds: number;
   onUpdatePlayers: (players: Player[]) => void;
+  onUpdateRoles: (roles: RoleConfig[]) => void;
   onUpdateRounds: (rounds: number) => void;
   onBack: () => void;
   onOpenRoleConfig: () => void;
@@ -28,6 +31,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
   roles,
   totalRounds,
   onUpdatePlayers,
+  onUpdateRoles,
   onUpdateRounds,
   onBack,
   onOpenRoleConfig,
@@ -100,39 +104,24 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col relative border-x border-outline-variant">
-      {/* Header */}
-      <header className="px-page-margin pt-5 pb-3 flex items-center gap-3 border-b border-outline-variant bg-surface">
-        <button
-          type="button"
-          onClick={() => {
-            soundEngine.playTap();
-            onBack();
-          }}
-          aria-label="Back to Main Menu"
-          className="w-11 h-11 shrink-0 bg-surface-container-low text-on-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] active:translate-y-[1px] active:shadow-none transition-transform duration-press-tactile inline-flex items-center justify-center cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-            arrow_back
-          </span>
-        </button>
-        <div>
-          <h1 className="font-headline text-headline-lg-mobile text-on-surface uppercase leading-none">
-            Player Setup
-          </h1>
-          <p className="font-body text-body-md text-on-surface-variant mt-0.5">
-            Tap any portrait to pick from 10 avatars
-          </p>
-        </div>
-      </header>
+    <IndieShell variant="sky">
+      <IndieHeader
+        title="Gather Players"
+        subtitle="Tap a portrait to swap characters"
+        onBack={() => {
+          soundEngine.playTap();
+          onBack();
+        }}
+        backLabel="Back to Main Menu"
+      />
 
       {/* Scrollable Content */}
-      <main className="flex-1 overflow-y-auto px-page-margin py-4 pb-28 flex flex-col gap-5">
+      <main className="flex-1 overflow-y-auto px-page-margin py-3 pb-28 flex flex-col gap-4">
         {/* Player Count Stepper */}
-        <section className="bg-surface-container-low border-2 border-dark-ink rounded-lg p-4 shadow-[0_3px_0_#302D26] flex items-center justify-between gap-4">
+        <section className="indie-card p-4 flex items-center justify-between gap-4">
           <div>
             <span className="font-stamp text-stamp-sm text-on-surface-variant uppercase block">
-              Total Players
+              Player Count
             </span>
             <span className="font-body text-body-md text-on-surface-variant">
               3 to 12 players
@@ -144,7 +133,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               onClick={handleRemoveLastPlayer}
               disabled={players.length <= 3}
               aria-label="Decrease players"
-              className="w-11 h-11 bg-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] active:translate-y-[1px] active:shadow-none disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center font-title text-title-lg cursor-pointer"
+              className="w-11 h-11 bg-surface indie-btn disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                 remove
@@ -158,7 +147,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               onClick={handleAddPlayer}
               disabled={players.length >= 12}
               aria-label="Increase players"
-              className="w-11 h-11 bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] active:translate-y-[1px] active:shadow-none disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center font-title text-title-lg cursor-pointer"
+              className="w-11 h-11 bg-tertiary text-on-tertiary indie-btn disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                 add
@@ -169,12 +158,12 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
 
         {/* Player Names List */}
         <section className="flex flex-col gap-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-title text-title-md text-on-surface uppercase tracking-wide">
-              Players
+          <div className="flex items-center justify-between px-1">
+            <h2 className="font-headline text-headline-sm text-on-surface">
+              Village Roster
             </h2>
             <span className="font-label text-label-md text-on-surface-variant tabular-nums">
-              {players.length} seated · Tap avatar to change
+              {players.length} seated
             </span>
           </div>
 
@@ -184,9 +173,9 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               return (
                 <div
                   key={player.id}
-                  className="flex items-center gap-2.5 bg-surface-container-low border-2 border-dark-ink rounded-md p-2 shadow-[0_2px_0_#302D26]"
+                  className="flex items-center gap-2.5 indie-panel p-2.5"
                 >
-                  <span className="font-stamp text-stamp-sm bg-tertiary-container text-on-tertiary-container border border-dark-ink rounded-sm w-7 h-7 flex items-center justify-center shrink-0 tabular-nums">
+                  <span className="font-stamp text-stamp-sm bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-full w-7 h-7 flex items-center justify-center shrink-0 tabular-nums">
                     {idx + 1}
                   </span>
 
@@ -204,11 +193,11 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                     <PlayerAvatar
                       avatarIndex={player.avatarIndex}
                       alt={`${player.name} avatar`}
-                      className="w-11 h-11 rounded-full border-2 border-dark-ink group-hover:ring-2 group-hover:ring-tertiary transition-shadow"
+                      className="w-11 h-11 rounded-full border-[2.5px] border-dark-ink group-hover:ring-2 group-hover:ring-tertiary transition-shadow"
                     />
-                    <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-tertiary text-on-tertiary border border-dark-ink flex items-center justify-center">
+                    <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-tertiary text-on-tertiary border-2 border-dark-ink flex items-center justify-center">
                       <span
-                        className="material-symbols-outlined text-[11px]"
+                        className="material-symbols-outlined text-[10px]"
                         aria-hidden="true"
                       >
                         edit
@@ -230,7 +219,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                     onClick={() => handleRemovePlayerById(player.id)}
                     disabled={players.length <= 3}
                     aria-label={`Remove ${player.name}`}
-                    className="w-11 h-11 shrink-0 rounded-DEFAULT text-on-surface-variant hover:text-error disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+                    className="w-10 h-10 shrink-0 rounded-full text-on-surface-variant hover:text-error disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                       close
@@ -245,7 +234,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
             type="button"
             onClick={handleAddPlayer}
             disabled={players.length >= 12}
-            className="w-full min-h-[48px] px-4 py-2.5 bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] active:shadow-[0_1px_0_#302D26] disabled:opacity-50 disabled:cursor-not-allowed transition-transform duration-press-tactile inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
+            className="w-full min-h-[48px] px-4 py-2.5 bg-tertiary text-on-tertiary indie-btn disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               person_add
@@ -254,8 +243,8 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
           </button>
         </section>
 
-        {/* Collapsible CUSTOMISE ROLES Section */}
-        <section className="bg-surface-container-low border-2 border-dark-ink rounded-lg shadow-[0_3px_0_#302D26] overflow-hidden">
+        {/* Collapsible Roles & Presets Section */}
+        <section className="indie-card overflow-hidden">
           <button
             type="button"
             onClick={() => {
@@ -263,16 +252,11 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               setRolesExpanded((prev) => !prev);
             }}
             aria-expanded={rolesExpanded}
-            className="w-full min-h-[52px] px-4 py-3 flex items-center justify-between gap-2 text-left cursor-pointer"
+            className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 text-left cursor-pointer"
           >
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">
-                theater_comedy
-              </span>
-              <span className="font-title text-title-md text-on-surface uppercase">
-                Customise Roles ({roles.length})
-              </span>
-            </div>
+            <span className="font-title text-title-md text-on-surface">
+              Chit Roles &amp; Presets ({roles.length})
+            </span>
             <span
               className="material-symbols-outlined text-[22px] text-on-surface transition-transform duration-200"
               style={{ transform: rolesExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
@@ -283,7 +267,37 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
           </button>
 
           {rolesExpanded && (
-            <div className="border-t border-outline-variant p-4 flex flex-col gap-3 bg-surface">
+            <div className="border-t-2 border-dark-ink/15 p-4 flex flex-col gap-3 bg-surface">
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playTap();
+                    onUpdateRoles(createDefaultRoles());
+                  }}
+                  className={`min-h-[40px] px-2.5 py-1.5 rounded-xl border-2 border-dark-ink text-center font-label text-label-sm cursor-pointer transition-colors ${
+                    !roles.some((r) => r.id === 'role-raja')
+                      ? 'bg-primary text-on-primary shadow-[0_2px_0_#3B2314]'
+                      : 'bg-surface-container-low text-on-surface'
+                  }`}
+                >
+                  Classic Deck
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playTap();
+                    onUpdateRoles(createRajaMantriRoles());
+                  }}
+                  className={`min-h-[40px] px-2.5 py-1.5 rounded-xl border-2 border-dark-ink text-center font-label text-label-sm cursor-pointer transition-colors ${
+                    roles.some((r) => r.id === 'role-raja')
+                      ? 'bg-primary text-on-primary shadow-[0_2px_0_#3B2314]'
+                      : 'bg-surface-container-low text-on-surface'
+                  }`}
+                >
+                  Raja–Mantri–Kallan
+                </button>
+              </div>
               {roles.map((role) => {
                 const colorInfo = getRoleColorClasses(role.color);
                 let pointsCopy = `${colorInfo.label} • ${role.points.toLocaleString()} pts`;
@@ -301,11 +315,11 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                 return (
                   <div
                     key={role.id}
-                    className="flex items-center justify-between bg-surface-container-low border border-dark-ink rounded-md p-2.5"
+                    className="flex items-center justify-between bg-surface-container-low border-2 border-dark-ink rounded-2xl p-2.5"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       {role.type === 'custom' ? (
-                        <div className="w-9 h-9 rounded-full border border-dark-ink bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-full border-2 border-dark-ink bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
                           <span
                             className="material-symbols-outlined text-[18px]"
                             aria-hidden="true"
@@ -317,7 +331,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                         <GameImage
                           src={getRoleImage(role.type)}
                           alt={role.name}
-                          className="w-9 h-9 rounded-full border border-dark-ink object-cover shrink-0"
+                          className="w-9 h-9 rounded-full border-2 border-dark-ink object-cover shrink-0"
                           fallbackIcon="badge"
                         />
                       )}
@@ -331,7 +345,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                       </div>
                     </div>
                     <span
-                      className={`w-4 h-4 rounded-full ${colorInfo.dotBg} border border-dark-ink shrink-0`}
+                      className={`w-4 h-4 rounded-full ${colorInfo.dotBg} border-2 border-dark-ink shrink-0`}
                     />
                   </div>
                 );
@@ -343,7 +357,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                   soundEngine.playTap();
                   onOpenRoleConfig();
                 }}
-                className="w-full min-h-[44px] bg-surface-container-low border-2 border-dark-ink rounded-md flex items-center justify-center gap-1.5 font-label text-label-md text-on-surface active:translate-y-[1px] transition-transform duration-press-tactile cursor-pointer"
+                className="w-full min-h-[44px] bg-surface-container-low indie-btn flex items-center justify-center gap-1.5 font-label text-label-md text-on-surface cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   tune
@@ -355,7 +369,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
         </section>
 
         {/* Round Configuration Summary */}
-        <section className="bg-surface-container-low border-2 border-dark-ink rounded-lg p-4 shadow-[0_3px_0_#302D26] flex items-center justify-between gap-4">
+        <section className="indie-card p-4 flex items-center justify-between gap-4">
           <div>
             <span className="font-title text-title-md text-on-surface block">Rounds</span>
             <button
@@ -380,7 +394,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               }}
               disabled={totalRounds <= 1}
               aria-label="Decrease rounds"
-              className="w-11 h-11 bg-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] active:translate-y-[1px] active:shadow-none disabled:opacity-45 flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 bg-surface indie-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                 remove
@@ -399,7 +413,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               }}
               disabled={totalRounds >= 15}
               aria-label="Increase rounds"
-              className="w-11 h-11 bg-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] active:translate-y-[1px] active:shadow-none disabled:opacity-45 flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 bg-surface indie-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                 add
@@ -410,17 +424,17 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
       </main>
 
       {/* Fixed Bottom Primary CTA */}
-      <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t-2 border-dark-ink px-page-margin py-3.5 z-20">
+      <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface-container-low/95 backdrop-blur-sm border-t-[3px] border-dark-ink px-page-margin py-3.5 z-20">
         <button
           type="button"
           onClick={() => {
             soundEngine.playTap();
             onContinue();
           }}
-          className="w-full min-h-[52px] px-6 py-3 bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_4px_0_#302D26] active:translate-y-[2px] active:shadow-[0_2px_0_#302D26] transition-transform duration-press-tactile ease-press-tactile inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase tracking-wider cursor-pointer"
+          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
         >
-          <span>Continue</span>
-          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+          <span>Deal Round 1!</span>
+          <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
             arrow_forward
           </span>
         </button>
@@ -433,6 +447,6 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
         onSelectAvatar={handleSelectAvatar}
         onClose={() => setAvatarPickerPlayerId(null)}
       />
-    </div>
+    </IndieShell>
   );
 };

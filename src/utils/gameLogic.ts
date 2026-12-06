@@ -13,15 +13,16 @@ export const DEFAULT_SETTINGS: GameSettings = {
   sfxEnabled: true,
   sfxVolume: 90,
   animationsEnabled: true,
+  malayalamLabels: true,
 };
 
 export const INITIAL_PLAYER_NAMES = [
-  'Arjun',
-  'Meera',
-  'Karthik',
-  'Devika',
-  'Rohan',
-  'Ananya',
+  'Player 1',
+  'Player 2',
+  'Player 3',
+  'Player 4',
+  'Player 5',
+  'Player 6',
 ];
 
 export function createInitialPlayers(): Player[] {
@@ -67,6 +68,64 @@ export function createDefaultRoles(): RoleConfig[] {
       required: false,
       icon: 'person',
       description: 'Stay calm and help or mislead the Police!',
+    },
+  ];
+}
+
+export function createRajaMantriRoles(): RoleConfig[] {
+  return [
+    {
+      id: 'role-police',
+      type: 'police',
+      name: 'Police',
+      points: 1000,
+      color: 'forest',
+      required: true,
+      icon: 'local_police',
+      description: 'Reveal yourself after everyone peeks and find the Kallan!',
+    },
+    {
+      id: 'role-kallan',
+      type: 'kallan',
+      name: 'Kallan',
+      points: 0,
+      scoringMode: 'steal_all',
+      color: 'terracotta',
+      required: true,
+      icon: 'theater_comedy',
+      description: 'Blend in with the court. Do not let the Police catch you!',
+    },
+    {
+      id: 'role-citizen',
+      type: 'citizen',
+      name: 'Praja',
+      points: 500,
+      color: 'mustard',
+      required: false,
+      icon: 'person',
+      description: 'Ordinary villager. Survive the chase to keep your points!',
+    },
+    {
+      id: 'role-raja',
+      type: 'custom',
+      name: 'Raja',
+      points: 900,
+      count: 1,
+      color: 'mustard',
+      required: false,
+      icon: 'crown',
+      description: 'Royal chit! High points if the Police catches the Kallan.',
+    },
+    {
+      id: 'role-mantri',
+      type: 'custom',
+      name: 'Mantri',
+      points: 750,
+      count: 1,
+      color: 'forest',
+      required: false,
+      icon: 'elderly',
+      description: 'Royal minister guiding the Police during the village debate.',
     },
   ];
 }
@@ -164,20 +223,27 @@ export function resolvePoliceVictory(
     const a = assignments[p.id];
     if (!a) return p;
 
+    const jesterBonus = a.jesterBaitBonus ?? 0;
     let delta = 0;
     let note = '';
 
     if (p.id === activePoliceId) {
-      delta = winnerPointsEarned;
-      note = `+${delta.toLocaleString()} pts this round`;
+      delta = winnerPointsEarned + jesterBonus;
+      note =
+        jesterBonus > 0
+          ? `+${delta.toLocaleString()} pts (incl. +${jesterBonus} Jester bait)`
+          : `+${delta.toLocaleString()} pts this round`;
     } else if (p.id === kallanId) {
       delta = 0;
       note = '+0 pts (Caught)';
     } else if (a.eliminatedAsWrongPolice) {
-      delta = 0;
-      note = '+0 pts (Wrong guess)';
+      delta = jesterBonus;
+      note =
+        jesterBonus > 0
+          ? `+${jesterBonus} pts (Jester bait bonus)`
+          : '+0 pts (Wrong guess)';
     } else {
-      delta = a.initialRolePoints;
+      delta = a.initialRolePoints + jesterBonus;
       note =
         a.initialRoleType === 'custom'
           ? `+${delta.toLocaleString()} pts (${a.initialRoleName})`

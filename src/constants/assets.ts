@@ -2,6 +2,7 @@ import { RoleColor, RoleType } from '../types/game';
 
 export const GAME_IMAGES = {
   HERO: '/src/assets/images/kerala_village_hero_1796560043193.jpg',
+  INDIE_VILLAGE: '/src/assets/images/indie_village_bg.jpg',
   POLICE: '/src/assets/images/role_police_1796560044247.jpg',
   KALLAN: '/src/assets/images/role_kallan_1796560044879.jpg',
   CITIZEN: '/src/assets/images/role_citizen_1796560044666.jpg',

@@ -10,26 +10,44 @@ export type BgmMood =
   | 'KALLAN_VICTORY'
   | 'SCOREBOARD';
 
-interface MoodArrangement {
-  stepMs: number;
-  droneRoot: number;
-  droneFifth: number;
-  droneGain: number;
-  melodyInstrument: 'venu' | 'veena' | 'nadaswaram';
-  melody: (number | null)[];
-  harmony: (number | null)[];
-  chendaBass: number[];
-  chendaCrack: number[];
-  elathalam: number[];
+type LeadInstrument = 'marimba' | 'pizzicato' | 'clarinet';
+
+interface CartoonNote {
+  freq: number;
+  slideFrom?: number;
+  staccato?: boolean;
 }
 
-// Carnatic / Kerala Folk Frequencies (Sa = C4 = 261.63 Hz, C3 = 130.81 Hz)
+type NoteCell = number | CartoonNote | null;
+
+interface CartoonTrack {
+  stepMs: number;
+  swing: number; // 0 to 0.35 (delays odd 16th/8th steps for bouncy cartoon swing)
+  leadInstrument: LeadInstrument;
+  lead: NoteCell[];
+  bass: (number | null)[];
+  chords: (number[] | null)[];
+  // 16-step cartoon rhythm loop
+  kick: number[];
+  snare: number[];
+  woodblock: number[];
+  hihat: number[];
+}
+
 const N = {
+  F2: 87.31,
+  G2: 98.0,
+  Ab2: 103.83,
+  A2: 110.0,
+  Bb2: 116.54,
+  B2: 123.47,
   C3: 130.81,
+  Db3: 138.59,
   D3: 146.83,
   Eb3: 155.56,
   E3: 164.81,
   F3: 174.61,
+  Fs3: 185.0,
   G3: 196.0,
   Ab3: 207.65,
   A3: 220.0,
@@ -41,265 +59,324 @@ const N = {
   Eb4: 311.13,
   E4: 329.63,
   F4: 349.23,
+  Fs4: 369.99,
   G4: 392.0,
   Ab4: 415.3,
   A4: 440.0,
   Bb4: 466.16,
   B4: 493.88,
   C5: 523.25,
+  Db5: 554.37,
   D5: 587.33,
   Eb5: 622.25,
   E5: 659.25,
+  F5: 698.46,
   G5: 783.99,
+  A5: 880.0,
+  C6: 1046.5,
 };
 
-const MOOD_ARRANGEMENTS: Record<BgmMood, MoodArrangement> = {
-  // Welcoming Kerala village morning in Mohanam Raga (Sa Ri2 Ga3 Pa Da2)
+const s = (freq: number, slideFrom?: number): CartoonNote => ({
+  freq,
+  slideFrom,
+  staccato: true,
+});
+
+const TRACKS: Record<BgmMood, CartoonTrack> = {
+  // Sunny, bouncy cozy-village marimba + oom-pah tuba
   MENU: {
-    stepMs: 285,
-    droneRoot: N.C3,
-    droneFifth: N.G3,
-    droneGain: 0.045,
-    melodyInstrument: 'venu',
-    melody: [
-      N.C4, null, N.D4, N.E4,
-      N.G4, null, N.E4, N.D4,
-      N.E4, null, N.G4, N.A4,
-      N.C5, null, N.A4, N.G4,
-      N.A4, null, N.G4, N.E4,
-      N.D4, null, N.E4, N.G4,
-      N.E4, null, N.D4, N.C4,
-      N.D4, null, N.C4, null,
+    stepMs: 210,
+    swing: 0.16,
+    leadInstrument: 'marimba',
+    lead: [
+      N.C5, null, N.E5, N.G5,
+      N.E5, null, N.C5, N.D5,
+      N.E5, N.G5, N.A5, N.G5,
+      N.E5, null, N.D5, null,
+      N.F5, null, N.D5, N.B4,
+      N.C5, null, N.E5, N.G5,
+      N.A5, N.G5, N.E5, N.D5,
+      N.C5, null, null, null,
     ],
-    harmony: [
+    bass: [
       N.C3, null, null, null,
-      N.G3, null, null, null,
-      N.E3, null, null, null,
-      N.G3, null, null, null,
-      N.A3, null, null, null,
-      N.G3, null, null, null,
-      N.E3, null, N.D3, null,
-      N.C3, null, N.G3, null,
-    ],
-    chendaBass: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0],
-    chendaCrack: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
-    elathalam: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
-  },
-
-  // Hushed, secretive night-watch in Shivaranjani Raga (Sa Ri2 Ga2 Pa Da2)
-  REVEAL: {
-    stepMs: 360,
-    droneRoot: N.C3,
-    droneFifth: N.G3,
-    droneGain: 0.05,
-    melodyInstrument: 'veena',
-    melody: [
-      N.C4, null, null, N.Eb4,
-      N.G4, null, null, null,
-      N.A4, null, N.G4, null,
-      N.Eb4, null, N.D4, null,
-      N.C4, null, null, N.D4,
-      N.Eb4, null, N.G4, null,
-      N.Eb4, null, N.D4, null,
-      N.C4, null, null, null,
-    ],
-    harmony: [
+      N.G2, null, null, null,
       N.C3, null, null, null,
-      null, null, null, null,
-      N.G3, null, null, null,
-      null, null, null, null,
-      N.C3, null, null, null,
-      null, null, N.G3, null,
-      null, null, null, null,
-      N.C3, null, null, null,
-    ],
-    chendaBass: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-    chendaCrack: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    elathalam: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-  },
-
-  // Tense investigative Chenda Melam groove in Charukesi / folk minor chase
-  INVESTIGATION: {
-    stepMs: 220,
-    droneRoot: N.D3,
-    droneFifth: N.A3,
-    droneGain: 0.04,
-    melodyInstrument: 'veena',
-    melody: [
-      N.D4, null, N.F4, N.G4,
-      N.A4, null, N.G4, N.F4,
-      N.Bb4, null, N.A4, N.G4,
-      N.F4, null, N.E4, N.D4,
-      N.D4, N.F4, N.A4, null,
-      N.Bb4, N.A4, N.G4, N.F4,
-      N.G4, null, N.F4, N.E4,
-      N.D4, null, N.A3, null,
-    ],
-    harmony: [
-      N.D3, null, null, N.A3,
-      N.D3, null, null, N.A3,
-      N.Bb3, null, null, N.A3,
-      N.G3, null, N.A3, null,
-      N.D3, null, null, N.A3,
-      N.Bb3, null, N.A3, null,
-      N.G3, null, N.F3, null,
-      N.D3, null, N.A3, null,
-    ],
-    chendaBass: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0],
-    chendaCrack: [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0],
-    elathalam: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
-  },
-
-  // Fast Kalaasam Chenda climax when timer <= 10s
-  INVESTIGATION_URGENT: {
-    stepMs: 155,
-    droneRoot: N.D3,
-    droneFifth: N.A3,
-    droneGain: 0.045,
-    melodyInstrument: 'nadaswaram',
-    melody: [
-      N.D4, N.F4, N.A4, N.Bb4,
-      N.A4, N.G4, N.F4, N.A4,
-      N.D5, null, N.Bb4, N.A4,
-      N.G4, N.F4, N.E4, N.D4,
-    ],
-    harmony: [
-      N.D3, null, N.A3, null,
-      N.D3, null, N.A3, null,
-      N.Bb3, null, N.A3, null,
-      N.G3, null, N.A3, null,
-    ],
-    chendaBass: [1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0],
-    chendaCrack: [0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1],
-    elathalam: [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1],
-  },
-
-  // Dramatic Kathakali suspense interlude on Wrong Guess / Badge Transfer
-  TRANSFER: {
-    stepMs: 250,
-    droneRoot: N.C3,
-    droneFifth: N.G3,
-    droneGain: 0.05,
-    melodyInstrument: 'nadaswaram',
-    melody: [
-      N.G4, null, N.Ab4, N.G4,
-      N.F4, null, N.Eb4, null,
-      N.Db4, null, N.Eb4, N.F4,
-      N.G4, null, null, null,
-      N.Ab4, null, N.G4, N.F4,
-      N.Eb4, null, N.Db4, null,
-      N.C4, null, N.Db4, N.Eb4,
-      N.C4, null, null, null,
-    ],
-    harmony: [
-      N.C3, null, null, null,
-      N.G3, null, null, null,
-      N.Ab3, null, null, null,
-      N.G3, null, null, null,
+      N.G2, null, N.B2, null,
       N.F3, null, null, null,
-      N.G3, null, null, null,
-      N.C3, null, N.G3, null,
+      N.C3, null, null, null,
+      N.G2, null, N.B2, null,
+      N.C3, null, N.G2, null,
+    ],
+    chords: [
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.D4, N.G4], null,
+      null, null, [N.F4, N.A4], null,
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.D4, N.G4], null,
+      null, null, [N.E4, N.G4], null,
+    ],
+    kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    snare: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    woodblock: [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0],
+    hihat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+  },
+
+  // Cheeky cartoon tiptoeing pizzicato while passing the phone
+  REVEAL: {
+    stepMs: 255,
+    swing: 0.22,
+    leadInstrument: 'pizzicato',
+    lead: [
+      s(N.C4), null, s(N.Eb4), null,
+      s(N.Fs4), null, s(N.G4), null,
+      s(N.Ab4), null, s(N.G4), null,
+      s(N.Fs4), null, s(N.Eb4), null,
+      s(N.C4), null, s(N.D4), null,
+      s(N.Eb4), null, s(N.G4), null,
+      s(N.B4, N.Bb4), null, s(N.G4), null,
+      s(N.C5), null, null, null,
+    ],
+    bass: [
+      N.C3, null, null, null,
+      N.G2, null, null, null,
+      N.C3, null, null, null,
+      N.G2, null, null, null,
+      N.Ab2, null, null, null,
+      N.G2, null, null, null,
+      N.G2, null, N.B2, null,
       N.C3, null, null, null,
     ],
-    chendaBass: [1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0],
-    chendaCrack: [0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1],
-    elathalam: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0],
+    chords: [
+      null, null, null, null,
+      null, null, null, null,
+      null, null, null, null,
+      null, null, null, null,
+    ],
+    kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    woodblock: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1],
+    hihat: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
   },
 
-  // Joyful temple Pooram fanfare in Hamsadhwani Raga (Sa Ri2 Ga3 Pa Ni3)
-  POLICE_VICTORY: {
-    stepMs: 205,
-    droneRoot: N.C3,
-    droneFifth: N.G3,
-    droneGain: 0.05,
-    melodyInstrument: 'nadaswaram',
-    melody: [
-      N.C4, N.D4, N.E4, N.G4,
-      N.B4, null, N.C5, null,
-      N.D5, N.C5, N.B4, N.G4,
-      N.E4, N.G4, N.C5, null,
-      N.E5, null, N.D5, N.C5,
-      N.B4, N.G4, N.E4, N.D4,
-      N.C4, N.E4, N.G4, N.B4,
-      N.C5, null, N.G4, null,
-    ],
-    harmony: [
-      N.C3, null, N.G3, null,
-      N.C3, null, N.G3, null,
-      N.G3, null, N.B3, null,
-      N.C3, null, N.G3, null,
-      N.E3, null, N.G3, null,
-      N.G3, null, N.D3, null,
-      N.C3, null, N.G3, null,
-      N.C3, null, N.G3, null,
-    ],
-    chendaBass: [1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0],
-    chendaCrack: [0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1],
-    elathalam: [1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1],
-  },
-
-  // Playful, mischievous moonlit Nadan Pattu groove for Kallan's escape
-  KALLAN_VICTORY: {
-    stepMs: 230,
-    droneRoot: N.D3,
-    droneFifth: N.A3,
-    droneGain: 0.045,
-    melodyInstrument: 'venu',
-    melody: [
-      N.D4, null, N.F4, N.G4,
-      N.A4, N.C5, N.A4, null,
-      N.G4, N.F4, N.E4, N.D4,
-      N.C4, null, N.D4, null,
-      N.A4, null, N.C5, N.D5,
-      N.C5, N.A4, N.G4, null,
-      N.F4, N.G4, N.A4, N.F4,
+  // Playful cartoon detective mystery groove
+  INVESTIGATION: {
+    stepMs: 185,
+    swing: 0.2,
+    leadInstrument: 'clarinet',
+    lead: [
+      N.D4, null, s(N.F4), N.A4,
+      s(N.Bb4, N.A4), null, s(N.A4), null,
+      N.G4, null, s(N.F4), N.E4,
+      N.D4, null, s(N.A3), null,
+      N.D4, N.E4, N.F4, N.A4,
+      N.C5, null, s(N.Bb4), N.A4,
+      N.G4, N.F4, N.E4, s(N.Db4),
       N.D4, null, null, null,
     ],
-    harmony: [
-      N.D3, null, null, N.A3,
-      N.D3, null, N.C3, null,
-      N.G3, null, N.F3, null,
-      N.C3, null, N.D3, null,
+    bass: [
+      N.D3, null, N.F3, null,
+      N.A3, null, N.F3, null,
+      N.G3, null, N.Bb3, null,
+      N.A3, null, N.E3, null,
+      N.D3, null, N.F3, null,
       N.A3, null, N.G3, null,
-      N.F3, null, N.E3, null,
-      N.D3, null, N.A3, null,
-      N.D3, null, null, null,
+      N.E3, null, N.A2, null,
+      N.D3, null, N.A2, null,
     ],
-    chendaBass: [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0],
-    chendaCrack: [0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0],
-    elathalam: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0],
+    chords: [
+      null, null, [N.F4, N.A4], null,
+      null, null, [N.F4, N.A4], null,
+      null, null, [N.G4, N.Bb4], null,
+      null, null, [N.E4, N.A4], null,
+      null, null, [N.F4, N.A4], null,
+      null, null, [N.G4, N.Bb4], null,
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.F4, N.A4], null,
+    ],
+    kick: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+    snare: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1],
+    woodblock: [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0],
+    hihat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
   },
 
-  // Upbeat courtyard tally breather in Mohanam / festive folk bounce
-  SCOREBOARD: {
-    stepMs: 255,
-    droneRoot: N.C3,
-    droneFifth: N.G3,
-    droneGain: 0.04,
-    melodyInstrument: 'veena',
-    melody: [
-      N.G4, null, N.A4, N.C5,
-      N.A4, null, N.G4, N.E4,
-      N.D4, N.E4, N.G4, null,
-      N.E4, null, N.D4, N.C4,
-      N.C4, N.D4, N.E4, N.G4,
-      N.A4, null, N.C5, null,
-      N.G4, null, N.E4, N.D4,
+  // Frantic cartoon chase scramble when timer <= 10s
+  INVESTIGATION_URGENT: {
+    stepMs: 132,
+    swing: 0.1,
+    leadInstrument: 'clarinet',
+    lead: [
+      N.D5, N.Db5, N.D5, N.F5,
+      N.E5, N.Eb5, N.E5, N.G5,
+      N.F5, N.E5, N.D5, N.C5,
+      N.Bb4, N.A4, N.G4, N.E4,
+    ],
+    bass: [
+      N.D3, null, N.A2, null,
+      N.D3, null, N.A2, null,
+      N.G2, null, N.Bb2, null,
+      N.A2, null, N.A2, N.Db3,
+    ],
+    chords: [
+      [N.F4, N.A4], null, [N.F4, N.A4], null,
+      [N.G4, N.Bb4], null, [N.G4, N.Bb4], null,
+      [N.F4, N.A4], null, [N.F4, N.A4], null,
+      [N.E4, N.G4], null, [N.E4, N.G4], null,
+    ],
+    kick: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0],
+    snare: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+    woodblock: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0],
+    hihat: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  },
+
+  // Goofy "Uh-Oh! Wrong Guy!" cartoon plot-twist groove
+  TRANSFER: {
+    stepMs: 215,
+    swing: 0.18,
+    leadInstrument: 'clarinet',
+    lead: [
+      { freq: N.G4, slideFrom: N.Ab4 }, null, s(N.E4), null,
+      { freq: N.Eb4, slideFrom: N.E4 }, null, s(N.C4), null,
+      N.D4, N.Eb4, N.E4, N.G4,
+      { freq: N.C5, slideFrom: N.B4 }, null, null, null,
+      { freq: N.Ab4, slideFrom: N.A4 }, null, N.G4, null,
+      { freq: N.F4, slideFrom: N.Fs4 }, null, N.Eb4, null,
+      N.D4, null, N.G4, null,
       N.C4, null, null, null,
     ],
-    harmony: [
+    bass: [
       N.C3, null, null, null,
-      N.G3, null, null, null,
-      N.D3, null, N.G3, null,
+      N.G2, null, null, null,
+      N.F2, null, N.G2, null,
       N.C3, null, null, null,
-      N.C3, null, N.E3, null,
-      N.A3, null, N.G3, null,
-      N.E3, null, N.G3, null,
+      N.Ab2, null, null, null,
+      N.G2, null, null, null,
+      N.G2, null, N.B2, null,
       N.C3, null, null, null,
     ],
-    chendaBass: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0],
-    chendaCrack: [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0],
-    elathalam: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0],
+    chords: [
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.Eb4, N.G4], null,
+      null, null, [N.F4, N.A4], null,
+      null, null, [N.E4, N.G4], null,
+    ],
+    kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+    snare: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1],
+    woodblock: [0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0],
+    hihat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+  },
+
+  // Upbeat celebratory cartoon hero fanfare
+  POLICE_VICTORY: {
+    stepMs: 170,
+    swing: 0.14,
+    leadInstrument: 'marimba',
+    lead: [
+      N.C5, N.E5, N.G5, null,
+      N.C6, null, N.G5, null,
+      N.A5, N.G5, N.F5, N.E5,
+      N.D5, N.E5, N.G5, null,
+      N.C5, N.E5, N.G5, N.A5,
+      N.G5, null, N.E5, null,
+      N.D5, N.E5, N.F5, N.G5,
+      N.C5, null, null, null,
+    ],
+    bass: [
+      N.C3, null, N.G2, null,
+      N.C3, null, N.E3, null,
+      N.F3, null, N.C3, null,
+      N.G2, null, N.B2, null,
+      N.C3, null, N.G2, null,
+      N.C3, null, N.E3, null,
+      N.G2, null, N.B2, null,
+      N.C3, null, N.G2, null,
+    ],
+    chords: [
+      [N.E4, N.G4], null, [N.E4, N.G4], null,
+      [N.E4, N.G4], null, [N.E4, N.G4], null,
+      [N.F4, N.A4], null, [N.E4, N.G4], null,
+      [N.D4, N.G4], null, [N.D4, N.G4], null,
+    ],
+    kick: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0],
+    snare: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+    woodblock: [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0],
+    hihat: [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1],
+  },
+
+  // Cheeky mischievous cartoon villain escape groove
+  KALLAN_VICTORY: {
+    stepMs: 195,
+    swing: 0.2,
+    leadInstrument: 'pizzicato',
+    lead: [
+      s(N.D4), null, s(N.F4), s(N.A4),
+      s(N.C5, N.B4), null, s(N.A4), null,
+      s(N.G4), s(N.F4), s(N.E4), s(N.D4),
+      s(N.C4), null, s(N.A3), null,
+      s(N.D4), s(N.F4), s(N.A4), s(N.C5),
+      s(N.D5, N.Db5), null, s(N.A4), null,
+      s(N.G4), s(N.E4), s(N.Db4), s(N.E4),
+      s(N.D4), null, null, null,
+    ],
+    bass: [
+      N.D3, null, null, N.A2,
+      N.D3, null, N.C3, null,
+      N.G2, null, N.Bb2, null,
+      N.A2, null, N.E3, null,
+      N.D3, null, N.F3, null,
+      N.Bb2, null, N.A2, null,
+      N.G2, null, N.A2, null,
+      N.D3, null, null, null,
+    ],
+    chords: [
+      null, null, [N.F4, N.A4], null,
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.D4, N.G4], null,
+      null, null, [N.E4, N.A4], null,
+    ],
+    kick: [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0],
+    snare: [0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0],
+    woodblock: [0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+    hihat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+  },
+
+  // Light, bouncy cozy scoreboard breather
+  SCOREBOARD: {
+    stepMs: 215,
+    swing: 0.16,
+    leadInstrument: 'marimba',
+    lead: [
+      N.G4, null, N.A4, N.C5,
+      N.E5, null, N.D5, N.C5,
+      N.A4, N.G4, N.E4, null,
+      N.D4, N.E4, N.G4, null,
+      N.C5, null, N.D5, N.E5,
+      N.G5, null, N.E5, null,
+      N.D5, N.C5, N.A4, N.G4,
+      N.C5, null, null, null,
+    ],
+    bass: [
+      N.C3, null, null, null,
+      N.G2, null, null, null,
+      N.F2, null, null, null,
+      N.G2, null, null, null,
+      N.C3, null, null, null,
+      N.E3, null, null, null,
+      N.F2, null, N.G2, null,
+      N.C3, null, null, null,
+    ],
+    chords: [
+      null, null, [N.E4, N.G4], null,
+      null, null, [N.D4, N.G4], null,
+      null, null, [N.F4, N.A4], null,
+      null, null, [N.D4, N.G4], null,
+    ],
+    kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    snare: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    woodblock: [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0],
+    hihat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
   },
 };
 
@@ -309,11 +386,8 @@ class SoundEngine {
   private sfxBus: GainNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
 
-  private droneOsc1: OscillatorNode | null = null;
-  private droneOsc2: OscillatorNode | null = null;
-  private droneGainNode: GainNode | null = null;
-
-  private musicInterval: number | null = null;
+  private schedulerTimer: number | null = null;
+  private nextNoteTime = 0;
   private musicStep = 0;
   private currentMood: BgmMood = 'MENU';
   private unlocked = false;
@@ -324,6 +398,7 @@ class SoundEngine {
     sfxEnabled: true,
     sfxVolume: 90,
     animationsEnabled: true,
+    malayalamLabels: true,
   };
 
   public unlock() {
@@ -332,7 +407,7 @@ class SoundEngine {
   }
 
   public setMood(mood: BgmMood) {
-    if (this.currentMood === mood && this.musicInterval !== null) return;
+    if (this.currentMood === mood && this.schedulerTimer !== null) return;
     this.currentMood = mood;
     this.musicStep = 0;
 
@@ -350,7 +425,7 @@ class SoundEngine {
 
     if (!shouldPlayMusic) {
       this.stopMusicLoop();
-    } else if (this.ctx && (!prevMusicActive || this.musicInterval === null)) {
+    } else if (this.ctx && (!prevMusicActive || this.schedulerTimer === null)) {
       this.restartMusicLoop();
     }
   }
@@ -360,7 +435,7 @@ class SoundEngine {
     const now = this.ctx.currentTime;
     if (this.musicBus) {
       const mVol = this.settings.musicEnabled ? this.settings.musicVolume / 100 : 0;
-      this.musicBus.gain.setTargetAtTime(mVol, now, 0.06);
+      this.musicBus.gain.setTargetAtTime(mVol, now, 0.05);
     }
     if (this.sfxBus) {
       const sVol = this.settings.sfxEnabled ? this.settings.sfxVolume / 100 : 0;
@@ -396,7 +471,7 @@ class SoundEngine {
       this.unlocked &&
       this.settings.musicEnabled &&
       this.settings.musicVolume > 0 &&
-      this.musicInterval === null
+      this.schedulerTimer === null
     ) {
       this.restartMusicLoop();
     }
@@ -416,53 +491,17 @@ class SoundEngine {
     this.noiseBuffer = buffer;
   }
 
-  private startOrUpdateDrone(arr: MoodArrangement) {
-    if (!this.ctx || !this.musicBus) return;
-    const now = this.ctx.currentTime;
-
-    if (!this.droneGainNode) {
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(340, now);
-
-      this.droneGainNode = this.ctx.createGain();
-      this.droneGainNode.gain.setValueAtTime(0.0001, now);
-      this.droneGainNode.connect(filter);
-      filter.connect(this.musicBus);
-
-      this.droneOsc1 = this.ctx.createOscillator();
-      this.droneOsc1.type = 'sawtooth';
-      this.droneOsc1.frequency.setValueAtTime(arr.droneRoot, now);
-      this.droneOsc1.connect(this.droneGainNode);
-      this.droneOsc1.start(now);
-
-      this.droneOsc2 = this.ctx.createOscillator();
-      this.droneOsc2.type = 'triangle';
-      this.droneOsc2.frequency.setValueAtTime(arr.droneFifth, now);
-      this.droneOsc2.connect(this.droneGainNode);
-      this.droneOsc2.start(now);
-    }
-
-    this.droneOsc1?.frequency.setTargetAtTime(arr.droneRoot, now, 0.25);
-    this.droneOsc2?.frequency.setTargetAtTime(arr.droneFifth, now, 0.25);
-    this.droneGainNode.gain.setTargetAtTime(arr.droneGain, now, 0.3);
-  }
-
-  private stopDrone() {
-    if (!this.ctx || !this.droneGainNode) return;
-    this.droneGainNode.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.15);
-  }
-
   private restartMusicLoop() {
-    this.stopMusicLoop(false);
+    this.stopMusicLoop();
     if (!this.ctx || !this.settings.musicEnabled || this.settings.musicVolume <= 0) {
       return;
     }
 
-    const arr = MOOD_ARRANGEMENTS[this.currentMood];
-    this.startOrUpdateDrone(arr);
+    this.nextNoteTime = this.ctx.currentTime + 0.04;
+    const scheduleAheadTime = 0.14;
+    const lookaheadMs = 30;
 
-    const tick = () => {
+    const scheduler = () => {
       if (
         !this.ctx ||
         this.ctx.state !== 'running' ||
@@ -472,227 +511,306 @@ class SoundEngine {
         return;
       }
 
-      const active = MOOD_ARRANGEMENTS[this.currentMood];
-      const step = this.musicStep;
-      const melNote = active.melody[step % active.melody.length];
-      const harmNote = active.harmony[step % active.harmony.length];
-      const percIdx = step % 16;
+      while (this.nextNoteTime < this.ctx.currentTime + scheduleAheadTime) {
+        const track = TRACKS[this.currentMood];
+        const stepSec = track.stepMs / 1000;
+        const isOddStep = this.musicStep % 2 === 1;
+        const swingOffset = isOddStep ? stepSec * track.swing : 0;
 
-      if (melNote) {
-        const dur = (active.stepMs / 1000) * 1.45;
-        if (active.melodyInstrument === 'venu') {
-          this.playVenuFlute(melNote, dur, 0.085);
-        } else if (active.melodyInstrument === 'nadaswaram') {
-          this.playNadaswaram(melNote, dur * 0.9, 0.055);
-        } else {
-          this.playVeenaPluck(melNote, dur * 1.15, 0.09);
-        }
+        this.scheduleStep(track, this.musicStep, this.nextNoteTime + swingOffset);
+        this.nextNoteTime += stepSec;
+        this.musicStep++;
       }
-
-      if (harmNote) {
-        this.playVeenaPluck(harmNote, (active.stepMs / 1000) * 1.9, 0.055);
-      }
-
-      if (active.chendaBass[percIdx]) {
-        this.playChendaBass(0.11);
-      }
-      if (active.chendaCrack[percIdx]) {
-        this.playChendaCrack(0.065);
-      }
-      if (active.elathalam[percIdx]) {
-        this.playElathalam(0.032);
-      }
-
-      this.musicStep++;
     };
 
-    tick();
-    this.musicInterval = window.setInterval(tick, arr.stepMs);
+    scheduler();
+    this.schedulerTimer = window.setInterval(scheduler, lookaheadMs);
   }
 
-  private stopMusicLoop(fadeDrone = true) {
-    if (this.musicInterval !== null) {
-      window.clearInterval(this.musicInterval);
-      this.musicInterval = null;
+  private scheduleStep(track: CartoonTrack, step: number, time: number) {
+    const stepSec = track.stepMs / 1000;
+    const leadCell = track.lead[step % track.lead.length];
+    const bassNote = track.bass[step % track.bass.length];
+    const chordNotes = track.chords[step % track.chords.length];
+    const percIdx = step % 16;
+
+    if (leadCell) {
+      const note: CartoonNote =
+        typeof leadCell === 'number' ? { freq: leadCell } : leadCell;
+      const dur = note.staccato ? stepSec * 0.65 : stepSec * 1.25;
+
+      if (track.leadInstrument === 'marimba') {
+        this.playMarimba(note.freq, dur, 0.11, time);
+      } else if (track.leadInstrument === 'pizzicato') {
+        this.playPizzicato(note.freq, note.slideFrom, dur, 0.115, time);
+      } else {
+        this.playClarinet(note.freq, note.slideFrom, dur, 0.075, time);
+      }
     }
-    if (fadeDrone) {
-      this.stopDrone();
+
+    if (bassNote) {
+      this.playCartoonTuba(bassNote, stepSec * 1.5, 0.125, time);
+    }
+
+    if (chordNotes) {
+      chordNotes.forEach((f) => {
+        this.playUkeChord(f, stepSec * 0.6, 0.032, time);
+      });
+    }
+
+    if (track.kick[percIdx]) {
+      this.playCartoonKick(0.13, time);
+    }
+    if (track.snare[percIdx]) {
+      this.playBrushSnare(0.055, time);
+    }
+    if (track.woodblock[percIdx]) {
+      this.playWoodblock(percIdx % 4 === 3 ? 980 : 760, 0.055, time);
+    }
+    if (track.hihat[percIdx]) {
+      this.playHiHat(0.024, time);
     }
   }
 
-  // --- Traditional Kerala Instrument Synthesizers (Music Bus) ---
+  private stopMusicLoop() {
+    if (this.schedulerTimer !== null) {
+      window.clearInterval(this.schedulerTimer);
+      this.schedulerTimer = null;
+    }
+  }
 
-  private playVenuFlute(freq: number, duration: number, level: number) {
+  // --- Cartoony Indie Instruments ---
+
+  /** Bouncy wooden Marimba / Xylophone */
+  private playMarimba(freq: number, duration: number, level: number, time: number) {
     if (!this.ctx || !this.musicBus) return;
-    const now = this.ctx.currentTime;
-
     const osc = this.ctx.createOscillator();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq * 0.992, now);
-    osc.frequency.exponentialRampToValueAtTime(freq, now + 0.045);
+    osc.frequency.setValueAtTime(freq, time);
 
-    // Subtle flute vibrato (gamaka)
-    const lfo = this.ctx.createOscillator();
-    const lfoGain = this.ctx.createGain();
-    lfo.frequency.setValueAtTime(5.2, now);
-    lfoGain.gain.setValueAtTime(freq * 0.008, now);
-    lfo.connect(lfoGain);
-    lfoGain.connect(osc.frequency);
-
-    // Soft 2nd harmonic warmth
-    const overtone = this.ctx.createOscillator();
-    overtone.type = 'triangle';
-    overtone.frequency.setValueAtTime(freq * 2, now);
-    const overtoneGain = this.ctx.createGain();
-    overtoneGain.gain.setValueAtTime(0.12, now);
+    // Bright wooden mallet knock (4th harmonic transient)
+    const knock = this.ctx.createOscillator();
+    knock.type = 'triangle';
+    knock.frequency.setValueAtTime(freq * 4, time);
+    const knockGain = this.ctx.createGain();
+    knockGain.gain.setValueAtTime(0.0001, time);
+    knockGain.gain.exponentialRampToValueAtTime(level * 0.45, time + 0.004);
+    knockGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.035);
 
     const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.exponentialRampToValueAtTime(level, now + 0.055);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.006);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + duration + 0.08);
 
     osc.connect(env);
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(env);
+    knock.connect(knockGain);
+    knockGain.connect(this.musicBus);
     env.connect(this.musicBus);
 
-    osc.start(now);
-    overtone.start(now);
-    lfo.start(now);
-    osc.stop(now + duration + 0.03);
-    overtone.stop(now + duration + 0.03);
-    lfo.stop(now + duration + 0.03);
+    osc.start(time);
+    knock.start(time);
+    osc.stop(time + duration + 0.1);
+    knock.stop(time + 0.045);
   }
 
-  private playVeenaPluck(freq: number, duration: number, level: number) {
+  /** Cheeky cartoon Pizzicato string pluck */
+  private playPizzicato(
+    freq: number,
+    slideFrom: number | undefined,
+    duration: number,
+    level: number,
+    time: number
+  ) {
     if (!this.ctx || !this.musicBus) return;
-    const now = this.ctx.currentTime;
-
     const osc = this.ctx.createOscillator();
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.setValueAtTime(slideFrom ?? freq * 0.96, time);
+    osc.frequency.exponentialRampToValueAtTime(freq, time + 0.032);
 
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(freq * 4.5, now);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(220, freq * 1.15), now + duration);
+    filter.frequency.setValueAtTime(freq * 4.5, time);
+    filter.frequency.exponentialRampToValueAtTime(freq * 1.2, time + duration);
 
     const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.exponentialRampToValueAtTime(level, now + 0.012);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.005);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + Math.min(0.18, duration));
 
     osc.connect(filter);
     filter.connect(env);
     env.connect(this.musicBus);
 
-    osc.start(now);
-    osc.stop(now + duration + 0.03);
+    osc.start(time);
+    osc.stop(time + 0.22);
   }
 
-  private playNadaswaram(freq: number, duration: number, level: number) {
+  /** Quirky cartoon Clarinet / Kazoo reed with playful slide */
+  private playClarinet(
+    freq: number,
+    slideFrom: number | undefined,
+    duration: number,
+    level: number,
+    time: number
+  ) {
     if (!this.ctx || !this.musicBus) return;
-    const now = this.ctx.currentTime;
-
     const osc = this.ctx.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(freq * 0.985, now);
-    osc.frequency.exponentialRampToValueAtTime(freq, now + 0.035);
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(slideFrom ?? freq * 0.97, time);
+    osc.frequency.exponentialRampToValueAtTime(freq, time + 0.04);
 
-    const formant = this.ctx.createBiquadFilter();
-    formant.type = 'bandpass';
-    formant.frequency.setValueAtTime(Math.min(2400, freq * 2.4), now);
-    formant.Q.setValueAtTime(2.6, now);
+    const lfo = this.ctx.createOscillator();
+    const lfoGain = this.ctx.createGain();
+    lfo.frequency.setValueAtTime(6.0, time);
+    lfoGain.gain.setValueAtTime(freq * 0.01, time);
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(Math.min(2000, freq * 2.2), time);
+    filter.Q.setValueAtTime(1.8, time);
 
     const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.exponentialRampToValueAtTime(level, now + 0.03);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.02);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
 
-    osc.connect(formant);
-    formant.connect(env);
+    osc.connect(filter);
+    filter.connect(env);
     env.connect(this.musicBus);
 
-    osc.start(now);
-    osc.stop(now + duration + 0.03);
+    osc.start(time);
+    lfo.start(time);
+    osc.stop(time + duration + 0.03);
+    lfo.stop(time + duration + 0.03);
   }
 
-  private playChendaBass(level: number) {
+  /** Bouncy cartoon Tuba / Upright Bass */
+  private playCartoonTuba(freq: number, duration: number, level: number, time: number) {
     if (!this.ctx || !this.musicBus) return;
-    const now = this.ctx.currentTime;
-
     const osc = this.ctx.createOscillator();
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(195, now);
-    osc.frequency.exponentialRampToValueAtTime(78, now + 0.14);
+    osc.frequency.setValueAtTime(freq * 1.08, time);
+    osc.frequency.exponentialRampToValueAtTime(freq, time + 0.035);
 
     const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.exponentialRampToValueAtTime(level, now + 0.008);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.015);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
 
     osc.connect(env);
     env.connect(this.musicBus);
-    osc.start(now);
-    osc.stop(now + 0.21);
+    osc.start(time);
+    osc.stop(time + duration + 0.03);
   }
 
-  private playChendaCrack(level: number) {
-    if (!this.ctx || !this.musicBus || !this.noiseBuffer) return;
-    const now = this.ctx.currentTime;
+  /** Light off-beat ukulele/banjo chord chop */
+  private playUkeChord(freq: number, duration: number, level: number, time: number) {
+    if (!this.ctx || !this.musicBus) return;
+    const osc = this.ctx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, time);
 
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.006);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+
+    osc.connect(env);
+    env.connect(this.musicBus);
+    osc.start(time);
+    osc.stop(time + duration + 0.02);
+  }
+
+  private playCartoonKick(level: number, time: number) {
+    if (!this.ctx || !this.musicBus) return;
+    const osc = this.ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(150, time);
+    osc.frequency.exponentialRampToValueAtTime(52, time + 0.11);
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.005);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+
+    osc.connect(env);
+    env.connect(this.musicBus);
+    osc.start(time);
+    osc.stop(time + 0.16);
+  }
+
+  private playBrushSnare(level: number, time: number) {
+    if (!this.ctx || !this.musicBus || !this.noiseBuffer) return;
     const src = this.ctx.createBufferSource();
     src.buffer = this.noiseBuffer;
 
-    const bp = this.ctx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.setValueAtTime(1450, now);
-    bp.Q.setValueAtTime(2.2, now);
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = 'bandpass';
+    hp.frequency.setValueAtTime(2200, time);
+    hp.Q.setValueAtTime(1.2, time);
 
     const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.exponentialRampToValueAtTime(level, now + 0.005);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.004);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + 0.08);
 
-    src.connect(bp);
-    bp.connect(env);
+    src.connect(hp);
+    hp.connect(env);
     env.connect(this.musicBus);
-    src.start(now);
-    src.stop(now + 0.095);
+    src.start(time);
+    src.stop(time + 0.09);
   }
 
-  private playElathalam(level: number) {
+  private playWoodblock(freq: number, level: number, time: number) {
     if (!this.ctx || !this.musicBus) return;
-    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, time);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.88, time + 0.04);
 
-    // Two bright metallic bell-cymbal partials
-    const freqs = [2480, 3710];
-    freqs.forEach((f, idx) => {
-      if (!this.ctx || !this.musicBus) return;
-      const osc = this.ctx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(f, now);
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.003);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
 
-      const env = this.ctx.createGain();
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.exponentialRampToValueAtTime(level * (idx === 0 ? 1 : 0.6), now + 0.004);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-
-      osc.connect(env);
-      env.connect(this.musicBus);
-      osc.start(now);
-      osc.stop(now + 0.16);
-    });
+    osc.connect(env);
+    env.connect(this.musicBus);
+    osc.start(time);
+    osc.stop(time + 0.065);
   }
 
-  // --- Sound Effects (SFX Bus) ---
+  private playHiHat(level: number, time: number) {
+    if (!this.ctx || !this.musicBus || !this.noiseBuffer) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(6000, time);
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.exponentialRampToValueAtTime(level, time + 0.002);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + 0.035);
+
+    src.connect(hp);
+    hp.connect(env);
+    env.connect(this.musicBus);
+    src.start(time);
+    src.stop(time + 0.045);
+  }
+
+  // --- Cartoony Sound Effects (SFX Bus) ---
 
   private playSfxTone(
     freq: number,
     duration: number,
     type: OscillatorType = 'triangle',
     gainLevel = 0.15,
-    delay = 0
+    delay = 0,
+    endFreq?: number
   ) {
     const ctx = this.ensureContext();
     if (!ctx || !this.sfxBus) return;
@@ -703,9 +821,12 @@ class SoundEngine {
     const gain = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
+    if (endFreq) {
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+    }
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, gainLevel), now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, gainLevel), now + 0.008);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     osc.connect(gain);
@@ -715,48 +836,84 @@ class SoundEngine {
   }
 
   public stopMusic() {
-    this.stopMusicLoop(true);
+    this.stopMusicLoop();
   }
 
+  /** Juicy cartoon bubble-pop tap */
   public playTap() {
     this.unlocked = true;
-    this.playSfxTone(480, 0.06, 'triangle', 0.12);
+    this.playSfxTone(380, 0.055, 'sine', 0.14, 0, 620);
   }
 
+  /** Playful sparkle chime on card peek */
   public playCardPeek() {
     this.unlocked = true;
-    this.playSfxTone(340, 0.09, 'sine', 0.12, 0);
-    this.playSfxTone(510, 0.12, 'sine', 0.12, 0.05);
+    this.playSfxTone(523.25, 0.08, 'sine', 0.12, 0);
+    this.playSfxTone(659.25, 0.08, 'sine', 0.12, 0.045);
+    this.playSfxTone(783.99, 0.13, 'triangle', 0.13, 0.09);
   }
 
+  /** Snappy cartoon card-flick rustle */
+  public playPaperRustle() {
+    this.unlocked = true;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.sfxBus || !this.noiseBuffer) return;
+    if (!this.settings.sfxEnabled || this.settings.sfxVolume <= 0) return;
+
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(2100, now);
+    bp.Q.setValueAtTime(1.5, now);
+
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.exponentialRampToValueAtTime(0.075, now + 0.02);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+    src.connect(bp);
+    bp.connect(env);
+    env.connect(this.sfxBus);
+    src.start(now);
+    src.stop(now + 0.13);
+  }
+
+  /** Crisp cartoon woodblock timer tick */
   public playTick(urgent = false) {
     if (urgent) {
-      this.playSfxTone(760, 0.07, 'square', 0.08);
+      this.playSfxTone(920, 0.06, 'triangle', 0.11, 0, 1180);
     } else {
-      this.playSfxTone(440, 0.04, 'triangle', 0.05);
+      this.playSfxTone(660, 0.04, 'sine', 0.05);
     }
   }
 
+  /** Classic cartoon "wah-wah / boing-slide" on wrong guess */
   public playWrongGuess() {
     this.unlocked = true;
-    this.playSfxTone(240, 0.16, 'sawtooth', 0.12, 0);
-    this.playSfxTone(175, 0.28, 'sawtooth', 0.14, 0.14);
+    this.playSfxTone(392, 0.14, 'triangle', 0.16, 0, 349);
+    this.playSfxTone(349, 0.14, 'triangle', 0.16, 0.15, 311);
+    this.playSfxTone(311, 0.28, 'sawtooth', 0.09, 0.3, 185);
   }
 
+  /** Bright cartoon hero fanfare */
   public playPoliceVictory() {
     this.unlocked = true;
-    this.playSfxTone(392.0, 0.14, 'triangle', 0.16, 0);
-    this.playSfxTone(493.88, 0.14, 'triangle', 0.16, 0.11);
-    this.playSfxTone(587.33, 0.16, 'triangle', 0.18, 0.22);
-    this.playSfxTone(783.99, 0.36, 'triangle', 0.2, 0.34);
+    this.playSfxTone(523.25, 0.11, 'triangle', 0.15, 0);
+    this.playSfxTone(659.25, 0.11, 'triangle', 0.15, 0.09);
+    this.playSfxTone(783.99, 0.12, 'triangle', 0.16, 0.18);
+    this.playSfxTone(1046.5, 0.34, 'triangle', 0.19, 0.27);
   }
 
+  /** Cheeky cartoon getaway cadence */
   public playKallanVictory() {
     this.unlocked = true;
-    this.playSfxTone(329.63, 0.14, 'triangle', 0.16, 0);
-    this.playSfxTone(293.66, 0.14, 'triangle', 0.16, 0.12);
-    this.playSfxTone(392.0, 0.18, 'triangle', 0.17, 0.24);
-    this.playSfxTone(440.0, 0.36, 'sine', 0.18, 0.38);
+    this.playSfxTone(440, 0.11, 'triangle', 0.15, 0);
+    this.playSfxTone(523.25, 0.11, 'triangle', 0.15, 0.1);
+    this.playSfxTone(493.88, 0.11, 'triangle', 0.15, 0.2);
+    this.playSfxTone(587.33, 0.32, 'sine', 0.17, 0.31, 659.25);
   }
 }
 

@@ -1,48 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-parchment-cream: #F2E7D0;
-  --color-forest-green: #254C3A;
-  --color-terracotta: #A84F38;
-  --color-muted-mustard: #D3A94E;
-  --color-dark-ink: #302D26;
+  /* Sunlit Cozy 3D Cartoon – Modern Indie Palette */
+  --color-parchment-cream: #FFF9EE;
+  --color-forest-green: #3EB849;
+  --color-terracotta: #EC643B;
+  --color-muted-mustard: #FFC436;
+  --color-dark-ink: #3B2314;
 
-  --color-primary: #254C3A;
-  --color-on-primary: #FBF0D8;
-  --color-primary-container: #C1ECD4;
-  --color-on-primary-container: #002114;
+  --color-primary: #3EB849;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #D8F7D6;
+  --color-on-primary-container: #124517;
 
-  --color-secondary: #A84F38;
-  --color-on-secondary: #FFFBFF;
-  --color-secondary-container: #FFDBD2;
-  --color-on-secondary-container: #3C0800;
+  --color-secondary: #EC643B;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFE1D6;
+  --color-on-secondary-container: #5E1D0A;
 
-  --color-tertiary: #D3A94E;
-  --color-on-tertiary: #261A00;
-  --color-tertiary-container: #FFDEA0;
-  --color-on-tertiary-container: #261A00;
+  --color-tertiary: #FFC436;
+  --color-on-tertiary: #3B2314;
+  --color-tertiary-container: #FFF2C6;
+  --color-on-tertiary-container: #4D3200;
 
-  --color-surface: #F2E7D0;
-  --color-on-surface: #302D26;
-  --color-surface-container-low: #FBF0D8;
-  --color-surface-container: #ECE1CB;
-  --color-surface-container-high: #E0D4BC;
-  --color-on-surface-variant: #4D4636;
-  --color-outline: #7E7663;
-  --color-outline-variant: #D0C6B0;
+  --color-sky: #2EB5E5;
+  --color-on-sky: #FFFFFF;
 
-  --color-error: #BA1A1A;
+  --color-surface: #FFF9EE;
+  --color-on-surface: #3B2314;
+  --color-surface-container-low: #FFFFFF;
+  --color-surface-container: #F5E7CE;
+  --color-surface-container-high: #EAD4B0;
+  --color-on-surface-variant: #6D4E37;
+  --color-outline: #9A795E;
+  --color-outline-variant: #E2CCA8;
+
+  --color-error: #E53935;
   --color-on-error: #FFFFFF;
-  --color-error-container: #FFDAD6;
-  --color-on-error-container: #410002;
+  --color-error-container: #FFDAD8;
+  --color-on-error-container: #5A0B0A;
 
-  /* Border Radius */
-  --radius-sm: 6px;
-  --radius-DEFAULT: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  /* Chunky Rounded Indie Corners */
+  --radius-sm: 12px;
+  --radius-DEFAULT: 18px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
   /* Spacing */
@@ -52,117 +55,182 @@
   --spacing-gutter-lg: 16px;
   --spacing-gutter-xl: 24px;
   --spacing-section: 32px;
-  --spacing-page-margin: 20px;
+  --spacing-page-margin: 18px;
 
-  /* Fonts */
-  --font-display: "DM Serif Display", serif;
-  --font-headline: "DM Serif Display", serif;
-  --font-title: "DM Sans", sans-serif;
-  --font-body: "DM Sans", sans-serif;
-  --font-label: "DM Sans", sans-serif;
-  --font-stamp: "Special Elite", monospace;
+  /* Expressive Cartoon Indie Fonts */
+  --font-display: "Fredoka", sans-serif;
+  --font-headline: "Fredoka", sans-serif;
+  --font-title: "Nunito", sans-serif;
+  --font-body: "Nunito", sans-serif;
+  --font-label: "Nunito", sans-serif;
+  --font-stamp: "Fredoka", sans-serif;
+  --font-malayalam: "Noto Sans Malayalam", "Nunito", sans-serif;
 }
 
 @layer utilities {
   .text-display-lg {
-    font-size: 44px;
-    line-height: 48px;
-    letter-spacing: -0.5px;
-    font-weight: 400;
+    font-size: 42px;
+    line-height: 46px;
+    letter-spacing: -0.3px;
+    font-weight: 700;
   }
   .text-display-lg-mobile {
     font-size: 32px;
     line-height: 36px;
-    letter-spacing: -0.25px;
-    font-weight: 400;
+    letter-spacing: -0.2px;
+    font-weight: 700;
   }
   .text-headline-lg {
-    font-size: 34px;
-    line-height: 40px;
-    letter-spacing: -0.25px;
-    font-weight: 400;
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.2px;
+    font-weight: 700;
   }
   .text-headline-lg-mobile {
-    font-size: 28px;
-    line-height: 32px;
-    letter-spacing: -0.2px;
-    font-weight: 400;
+    font-size: 25px;
+    line-height: 30px;
+    letter-spacing: -0.1px;
+    font-weight: 700;
   }
   .text-headline-md {
-    font-size: 24px;
+    font-size: 22px;
     line-height: 28px;
     letter-spacing: 0px;
-    font-weight: 400;
+    font-weight: 700;
   }
   .text-headline-sm {
-    font-size: 20px;
+    font-size: 19px;
     line-height: 24px;
     letter-spacing: 0px;
-    font-weight: 400;
+    font-weight: 700;
   }
   .text-title-lg {
     font-size: 18px;
     line-height: 24px;
     letter-spacing: 0px;
-    font-weight: 700;
+    font-weight: 800;
   }
   .text-title-md {
     font-size: 16px;
     line-height: 22px;
     letter-spacing: 0px;
-    font-weight: 600;
+    font-weight: 700;
   }
   .text-body-lg {
     font-size: 16px;
     line-height: 24px;
     letter-spacing: 0px;
-    font-weight: 400;
+    font-weight: 600;
   }
   .text-body-md {
     font-size: 14px;
     line-height: 20px;
-    letter-spacing: 0.1px;
-    font-weight: 400;
+    letter-spacing: 0.05px;
+    font-weight: 600;
   }
   .text-label-lg {
     font-size: 15px;
     line-height: 20px;
-    letter-spacing: 0.4px;
-    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-weight: 800;
   }
   .text-label-md {
     font-size: 12px;
     line-height: 16px;
-    letter-spacing: 0.5px;
-    font-weight: 600;
+    letter-spacing: 0.4px;
+    font-weight: 800;
   }
   .text-label-sm {
     font-size: 11px;
     line-height: 14px;
-    letter-spacing: 0.5px;
-    font-weight: 600;
+    letter-spacing: 0.3px;
+    font-weight: 700;
   }
   .text-stamp-md {
-    font-size: 14px;
-    line-height: 18px;
-    letter-spacing: 1.5px;
-    font-weight: 400;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 1px;
+    font-weight: 700;
   }
   .text-stamp-sm {
     font-size: 11px;
     line-height: 14px;
-    letter-spacing: 1.5px;
-    font-weight: 400;
+    letter-spacing: 0.8px;
+    font-weight: 700;
   }
   .rounded-DEFAULT {
-    border-radius: 10px;
+    border-radius: 18px;
   }
   .duration-press-tactile {
-    transition-duration: 100ms;
+    transition-duration: 90ms;
   }
   .ease-press-tactile {
     transition-timing-function: ease-out;
   }
+  .font-malayalam {
+    font-family: var(--font-malayalam);
+  }
+}
+
+/* Sunlit Sky-to-Meadow Cozy Indie Backdrop */
+.indie-sky-bg {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 240, 178, 0.85) 0%, transparent 42%),
+    linear-gradient(180deg, #9BE2F8 0%, #D9F5FF 36%, #FFF9EE 72%, #D7F2B8 100%);
+}
+
+/* Chunky 3D Toy-Block Card */
+.indie-card {
+  background-color: #FFFFFF;
+  border: 3px solid #3B2314;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.9),
+    0 6px 0 #3B2314;
+}
+
+/* Warm Cream Indie Sub-Panel */
+.indie-panel {
+  background-color: #FFF9EE;
+  border: 2.5px solid #3B2314;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.8),
+    0 4px 0 #3B2314;
+}
+
+/* Juicy 3D Pressable Indie Button */
+.indie-btn {
+  border: 3px solid #3B2314;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.42),
+    0 5px 0 #3B2314;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out, filter 120ms ease;
+}
+
+.indie-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.indie-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgba(0, 0, 0, 0.14),
+    0 1px 0 #3B2314;
+}
+
+/* Warm Timber Title Outline */
+.indie-title-shadow {
+  text-shadow: 0 3px 0 #3B2314;
+}
+
+/* Clean Soft Divider */
+.indie-row-divider {
+  border-bottom: 2px solid rgba(59, 35, 20, 0.1);
+}
+.indie-row-divider:last-child {
+  border-bottom: none;
 }
 
 .material-symbols-outlined {
@@ -175,7 +243,7 @@
   white-space: nowrap;
   direction: ltr;
   vertical-align: middle;
-  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
 }
 
 .card-spring {
@@ -184,8 +252,8 @@
 
 @keyframes wrongShake {
   0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px) rotate(-1deg); }
-  40% { transform: translateX(8px) rotate(1deg); }
+  20% { transform: translateX(-8px) rotate(-2deg); }
+  40% { transform: translateX(8px) rotate(2deg); }
   60% { transform: translateX(-6px); }
   80% { transform: translateX(6px); }
 }
@@ -197,16 +265,16 @@
 @keyframes surfaceEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .animate-surface-enter {
-  animation: surfaceEnter 220ms cubic-bezier(0.2, 0, 0, 1) 1;
+  animation: surfaceEnter 220ms cubic-bezier(0.22, 1.2, 0.36, 1) 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

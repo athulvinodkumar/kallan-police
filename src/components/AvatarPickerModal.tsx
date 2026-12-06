@@ -42,16 +42,16 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="w-full max-w-[390px] bg-surface-container-low border-2 border-dark-ink rounded-xl p-5 shadow-[0_6px_0_#302D26] animate-surface-enter">
+      <div className="w-full max-w-[390px] indie-card p-5 animate-surface-enter">
         {/* Header */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="min-w-0">
             <span className="font-stamp text-stamp-sm text-on-surface-variant uppercase block">
-              Profile Picture
+              Village Portrait
             </span>
             <h2
               id="avatarPickerTitle"
-              className="font-headline text-headline-sm text-on-surface truncate"
+              className="font-display text-[20px] text-on-surface truncate"
             >
               {player.name || 'Player'}
             </h2>
@@ -60,7 +60,7 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
             type="button"
             onClick={handleClose}
             aria-label="Close profile picture picker"
-            className="w-11 h-11 shrink-0 rounded-DEFAULT border-2 border-dark-ink bg-surface text-on-surface flex items-center justify-center active:translate-y-[1px] transition-transform duration-press-tactile cursor-pointer"
+            className="w-10 h-10 shrink-0 bg-surface text-on-surface indie-btn flex items-center justify-center cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               close
@@ -150,9 +150,9 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
         <button
           type="button"
           onClick={handleClose}
-          className="w-full min-h-[48px] bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] active:shadow-[0_1px_0_#302D26] transition-transform duration-press-tactile font-label text-label-lg uppercase tracking-wider cursor-pointer"
+          className="w-full min-h-[50px] bg-primary text-on-primary indie-btn font-display text-[18px] tracking-wide cursor-pointer"
         >
-          Done
+          Done!
         </button>
       </div>
     </div>
