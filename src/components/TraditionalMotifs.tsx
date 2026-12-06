@@ -129,7 +129,7 @@ export const QuickMuteButton: React.FC<QuickMuteButtonProps> = ({
     onClick={onToggle}
     aria-label={musicEnabled ? 'Mute background music' : 'Unmute background music'}
     title={musicEnabled ? 'Mute BGM' : 'Unmute BGM'}
-    className="w-10 h-10 shrink-0 rounded-DEFAULT bg-surface-container-low text-on-surface btn-woodblock inline-flex items-center justify-center cursor-pointer"
+    className="w-10 h-10 shrink-0 bg-surface-container-low text-on-surface comic-btn inline-flex items-center justify-center cursor-pointer"
   >
     <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
       {musicEnabled ? 'volume_up' : 'volume_off'}

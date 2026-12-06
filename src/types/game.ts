@@ -100,5 +100,4 @@ export interface GameSettings {
   sfxEnabled: boolean;
   sfxVolume: number;
   animationsEnabled: boolean;
-  malayalamLabels: boolean;
 }

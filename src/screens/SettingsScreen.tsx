@@ -21,7 +21,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [resetMessageVisible, setResetMessageVisible] = useState(false);
 
   const toggleSwitch = (
-    key: 'musicEnabled' | 'sfxEnabled' | 'animationsEnabled' | 'malayalamLabels'
+    key: 'musicEnabled' | 'sfxEnabled' | 'animationsEnabled'
   ) => {
     soundEngine.playTap();
     onUpdateSettings({
@@ -52,7 +52,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       {/* Settings Controls */}
       <main className="flex-1 px-page-margin py-4 flex flex-col gap-4">
         {/* Audio Toggles & Sliders */}
-        <section className="indie-card p-4 flex flex-col gap-4">
+        <section className="comic-panel p-4 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
             <div>
               <span className="font-title text-title-md text-on-surface block">
@@ -164,59 +164,30 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
         </section>
 
-        {/* Animation & Language Toggles */}
-        <section className="indie-card p-4 flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <span className="font-title text-title-md text-on-surface block">
-                Card &amp; Screen Animations
-              </span>
-              <span className="font-body text-body-md text-on-surface-variant block">
-                Spring physics &amp; celebration effects
-              </span>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={settings.animationsEnabled}
-              aria-label="Animations"
-              onClick={() => toggleSwitch('animationsEnabled')}
-              className={`w-14 h-8 shrink-0 rounded-full border-2 border-dark-ink p-0.5 flex items-center transition-colors cursor-pointer ${
-                settings.animationsEnabled
-                  ? 'bg-primary justify-end'
-                  : 'bg-surface-container-high justify-start'
-              }`}
-            >
-              <span className="w-6 h-6 rounded-full bg-surface-container-low border-2 border-dark-ink block" />
-            </button>
+        {/* Animation Toggle */}
+        <section className="comic-panel p-4 flex items-center justify-between gap-3">
+          <div>
+            <span className="font-title text-title-md text-on-surface block">
+              Card &amp; Screen Animations
+            </span>
+            <span className="font-body text-body-md text-on-surface-variant block">
+              Spring physics &amp; celebration effects
+            </span>
           </div>
-
-          <hr className="border-outline-variant" />
-
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <span className="font-title text-title-md text-on-surface block">
-                Malayalam Script Accents
-              </span>
-              <span className="font-body text-body-md text-on-surface-variant block">
-                Show <span className="font-malayalam">കള്ളനും പോലീസും</span> labels
-              </span>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={settings.malayalamLabels}
-              aria-label="Malayalam Script Accents"
-              onClick={() => toggleSwitch('malayalamLabels')}
-              className={`w-14 h-8 shrink-0 rounded-full border-2 border-dark-ink p-0.5 flex items-center transition-colors cursor-pointer ${
-                settings.malayalamLabels
-                  ? 'bg-primary justify-end'
-                  : 'bg-surface-container-high justify-start'
-              }`}
-            >
-              <span className="w-6 h-6 rounded-full bg-surface-container-low border-2 border-dark-ink block" />
-            </button>
-          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={settings.animationsEnabled}
+            aria-label="Animations"
+            onClick={() => toggleSwitch('animationsEnabled')}
+            className={`w-14 h-8 shrink-0 rounded-full border-2 border-dark-ink p-0.5 flex items-center transition-colors cursor-pointer ${
+              settings.animationsEnabled
+                ? 'bg-primary justify-end'
+                : 'bg-surface-container-high justify-start'
+            }`}
+          >
+            <span className="w-6 h-6 rounded-full bg-surface-container-low border-2 border-dark-ink block" />
+          </button>
         </section>
 
         {/* How to Play & Reset */}
@@ -227,7 +198,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               soundEngine.playTap();
               onOpenHowToPlay();
             }}
-            className="w-full min-h-[48px] px-4 bg-surface-container-low indie-btn flex items-center justify-between cursor-pointer"
+            className="w-full min-h-[48px] px-4 bg-surface-container-low comic-btn flex items-center justify-between cursor-pointer"
           >
             <span className="font-title text-title-md text-on-surface">
               How to Play
@@ -240,7 +211,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="w-full min-h-[48px] px-4 bg-error-container text-on-error-container indie-btn flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
+            className="w-full min-h-[48px] px-4 bg-error-container text-on-error-container comic-btn flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               restart_alt
@@ -264,7 +235,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             soundEngine.playTap();
             onBack();
           }}
-          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center font-display text-[19px] tracking-wide cursor-pointer"
+          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary comic-btn inline-flex items-center justify-center font-display text-[19px] tracking-wide cursor-pointer"
         >
           Save &amp; Back
         </button>

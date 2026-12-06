@@ -675,7 +675,7 @@ export const CustomRoleConfigScreen: React.FC<CustomRoleConfigScreenProps> = ({
         <button
           type="button"
           onClick={handleSave}
-          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
+          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary comic-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
         >
           <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
             check

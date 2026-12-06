@@ -1,4 +1,6 @@
+import { MotionConfig } from 'motion/react';
 import { useEffect, useState } from 'react';
+import { AppleIntroSplash } from './components/AppleIntroSplash';
 import { HowToPlayModal } from './components/HowToPlayModal';
 import { CustomRoleConfigScreen } from './screens/CustomRoleConfigScreen';
 import { FinalResultsScreen } from './screens/FinalResultsScreen';
@@ -48,8 +50,6 @@ function loadSavedSettings(): GameSettings {
       sfxVolume: parsed.sfxVolume ?? DEFAULT_SETTINGS.sfxVolume,
       animationsEnabled:
         parsed.animationsEnabled ?? DEFAULT_SETTINGS.animationsEnabled,
-      malayalamLabels:
-        parsed.malayalamLabels ?? DEFAULT_SETTINGS.malayalamLabels,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -78,6 +78,7 @@ function loadSavedPlayers(): Player[] {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
   const [screen, setScreen] = useState<ScreenId>('MAIN_MENU');
   const [settings, setSettings] = useState<GameSettings>(loadSavedSettings);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
@@ -155,8 +156,13 @@ export default function App() {
     };
   }, []);
 
-  // Switch traditional Kerala BGM arrangement to match each game situation
+  // Switch BGM arrangement to match each game situation (only after intro UI is gone)
   useEffect(() => {
+    if (showIntro) {
+      soundEngine.setMusicAllowed(false);
+      return;
+    }
+    soundEngine.setMusicAllowed(true);
     const screenToMood: Record<ScreenId, BgmMood> = {
       MAIN_MENU: 'MENU',
       PLAYER_SETUP: 'MENU',
@@ -172,7 +178,7 @@ export default function App() {
       FINAL_RESULTS: 'POLICE_VICTORY',
     };
     soundEngine.setMood(screenToMood[screen]);
-  }, [screen]);
+  }, [screen, showIntro]);
 
   const policeRole = roles.find((r) => r.type === 'police') ?? roles[0];
   const kallanRole = roles.find((r) => r.type === 'kallan') ?? roles[1] ?? roles[0];
@@ -206,6 +212,7 @@ export default function App() {
 
   const handleNextRound = () => {
     if (currentRound >= totalRounds) {
+      soundEngine.playFinalVictory();
       setScreen('FINAL_RESULTS');
       return;
     }
@@ -358,6 +365,19 @@ export default function App() {
     setScreen('KALLAN_VICTORY');
   };
 
+  const handleQuickRematch = () => {
+    const resetPlayers = players.map((p) => ({
+      ...p,
+      totalScore: 0,
+      lastRoundDelta: 0,
+      lastRoundNote: '',
+    }));
+    setPlayers(resetPlayers);
+    setHistory([]);
+    setMatchStats({});
+    startRound(1, resetPlayers);
+  };
+
   const handlePlayAgain = () => {
     setPlayers((prev) =>
       prev.map((p) => ({
@@ -398,10 +418,13 @@ export default function App() {
     : players[0];
 
   return (
+    <MotionConfig reducedMotion={settings.animationsEnabled ? 'user' : 'always'}>
     <div className="min-h-screen w-full bg-surface-container">
+      {showIntro && (
+        <AppleIntroSplash onComplete={() => setShowIntro(false)} />
+      )}
       {screen === 'MAIN_MENU' && (
         <MainMenuScreen
-          malayalamLabels={settings.malayalamLabels}
           onPlay={() => setScreen('PLAYER_SETUP')}
           onOpenHowToPlay={() => setHowToPlayOpen(true)}
           onOpenSettings={() => setScreen('SETTINGS')}
@@ -454,7 +477,6 @@ export default function App() {
           assignments={assignments}
           currentRound={currentRound}
           animationsEnabled={settings.animationsEnabled}
-          malayalamLabels={settings.malayalamLabels}
           onCompleteReveal={() => setScreen('POLICE_INVESTIGATION')}
         />
       )}
@@ -467,7 +489,6 @@ export default function App() {
           timerSeconds={timerSeconds}
           animationsEnabled={settings.animationsEnabled}
           musicEnabled={settings.musicEnabled}
-          malayalamLabels={settings.malayalamLabels}
           onToggleMusic={toggleQuickMusic}
           onAccuse={handleAccuse}
           onTimeout={handleTimeout}
@@ -513,7 +534,6 @@ export default function App() {
           totalRounds={totalRounds}
           history={history}
           musicEnabled={settings.musicEnabled}
-          malayalamLabels={settings.malayalamLabels}
           onToggleMusic={toggleQuickMusic}
           onNextAction={handleNextRound}
         />
@@ -524,6 +544,7 @@ export default function App() {
           players={players}
           totalRounds={totalRounds}
           matchStats={matchStats}
+          onQuickRematch={handleQuickRematch}
           onPlayAgain={handlePlayAgain}
           onReturnToMenu={() => setScreen('MAIN_MENU')}
         />
@@ -544,5 +565,6 @@ export default function App() {
         onClose={() => setHowToPlayOpen(false)}
       />
     </div>
+    </MotionConfig>
   );
 }

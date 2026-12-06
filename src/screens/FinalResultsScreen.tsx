@@ -1,4 +1,9 @@
 import React from 'react';
+import {
+  ComicConfettiBurst,
+  ComicPopIn,
+  ComicStampSlam,
+} from '../components/ComicMotion';
 import { IndieShell } from '../components/IndieUI';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import {
@@ -13,6 +18,7 @@ interface FinalResultsScreenProps {
   players: Player[];
   totalRounds: number;
   matchStats: Record<string, PlayerMatchStats>;
+  onQuickRematch: () => void;
   onPlayAgain: () => void;
   onReturnToMenu: () => void;
 }
@@ -27,6 +33,7 @@ export const FinalResultsScreen: React.FC<FinalResultsScreenProps> = ({
   players,
   totalRounds,
   matchStats,
+  onQuickRematch,
   onPlayAgain,
   onReturnToMenu,
 }) => {
@@ -70,22 +77,28 @@ export const FinalResultsScreen: React.FC<FinalResultsScreenProps> = ({
 
   return (
     <IndieShell variant="sky">
+      <ComicConfettiBurst count={26} />
       <div className="flex-1 flex flex-col justify-between px-page-margin py-6">
         {/* Header */}
         <header className="text-center flex flex-col items-center gap-1.5 pt-1">
-          <span className="font-stamp text-stamp-sm bg-tertiary text-on-tertiary border-2 border-dark-ink px-3.5 py-1 rounded-full uppercase tabular-nums shadow-[0_2px_0_#3B2314]">
+          <ComicStampSlam
+            rotate={-2}
+            className="font-stamp text-stamp-sm bg-tertiary text-on-tertiary border-[2.5px] border-dark-ink px-3.5 py-1 rounded-sm uppercase tabular-nums shadow-[3px_3px_0_#292820]"
+          >
             {totalRounds} {totalRounds === 1 ? 'Round' : 'Rounds'} Complete!
-          </span>
-          <h1 className="font-display text-display-lg-mobile text-on-surface mt-1">
-            Final Standings
-          </h1>
+          </ComicStampSlam>
+          <ComicPopIn delay={0.06}>
+            <h1 className="font-display text-display-lg-mobile text-on-surface mt-1">
+              Final Standings
+            </h1>
+          </ComicPopIn>
           <KasavuDivider className="max-w-[200px]" />
         </header>
 
         {/* Grand Champion Card & Standings */}
         <main className="flex-1 flex flex-col gap-3.5 my-4">
           {champion && (
-            <section className="relative bg-primary text-on-primary border-[3px] border-dark-ink rounded-[24px] p-5 shadow-[0_6px_0_#3B2314] flex flex-col items-center text-center gap-2">
+            <ComicPopIn delay={0.12} className="relative bg-primary text-on-primary border-[3.5px] border-dark-ink rounded-[14px] p-5 shadow-[5px_5px_0_#292820] flex flex-col items-center text-center gap-2">
               <CornerFlourishes />
               <div className="relative">
                 <PlayerAvatar
@@ -103,19 +116,19 @@ export const FinalResultsScreen: React.FC<FinalResultsScreenProps> = ({
               <h2 className="font-display text-[26px] text-white">
                 {champion.name}
               </h2>
-              <span className="font-title text-title-lg bg-tertiary text-on-tertiary border-2 border-dark-ink px-4 py-1 rounded-full tabular-nums shadow-[0_2px_0_#3B2314]">
+              <span className="font-title text-title-lg bg-tertiary text-on-tertiary border-2 border-dark-ink px-4 py-1 rounded-full tabular-nums shadow-[0_2px_0_#292820]">
                 {champion.totalScore.toLocaleString()} Points
               </span>
-            </section>
+            </ComicPopIn>
           )}
 
           {/* Runner-up Standings */}
           {runnersUp.length > 0 && (
-            <section className="indie-card px-4 py-1.5">
+            <section className="comic-panel px-4 py-1.5">
               {runnersUp.map((player, idx) => (
                 <div
                   key={player.id}
-                  className="indie-row-divider py-2.5 flex items-center justify-between gap-2"
+                  className="comic-divider-row py-2.5 flex items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className="font-stamp text-stamp-sm w-7 text-center text-on-surface-variant tabular-nums shrink-0">
@@ -140,7 +153,7 @@ export const FinalResultsScreen: React.FC<FinalResultsScreenProps> = ({
 
           {/* Village Honours */}
           {villageTitles.length > 0 && (
-            <section className="indie-panel p-3.5 flex flex-col gap-2">
+            <section className="comic-panel-sm p-3.5 flex flex-col gap-2">
               <span className="font-stamp text-stamp-sm text-on-surface-variant uppercase">
                 Village Honours
               </span>
@@ -148,7 +161,7 @@ export const FinalResultsScreen: React.FC<FinalResultsScreenProps> = ({
                 {villageTitles.map((item) => (
                   <div
                     key={item.title}
-                    className="indie-row-divider pb-1.5 flex items-center justify-between gap-2 text-body-md"
+                    className="comic-divider-row pb-1.5 flex items-center justify-between gap-2 text-body-md"
                   >
                     <span className="font-title text-title-md text-on-surface">
                       {item.title}
@@ -169,25 +182,37 @@ export const FinalResultsScreen: React.FC<FinalResultsScreenProps> = ({
             type="button"
             onClick={() => {
               soundEngine.playTap();
-              onPlayAgain();
+              onQuickRematch();
             }}
-            className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
+            className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary comic-btn inline-flex items-center justify-center gap-2 font-display text-[20px] tracking-wider cursor-pointer"
           >
             <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
               replay
             </span>
-            <span>Play Again!</span>
+            <span>Quick Rematch (Same Players)</span>
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playTap();
-              onReturnToMenu();
-            }}
-            className="w-full min-h-[48px] px-6 py-2.5 bg-surface-container-low text-on-surface indie-btn inline-flex items-center justify-center gap-2 font-label text-label-md uppercase cursor-pointer"
-          >
-            <span>Main Menu</span>
-          </button>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playTap();
+                onPlayAgain();
+              }}
+              className="min-h-[48px] px-3 py-2.5 bg-surface-container-low text-on-surface comic-btn inline-flex items-center justify-center gap-1.5 font-label text-label-md uppercase cursor-pointer"
+            >
+              <span>Edit Players</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playTap();
+                onReturnToMenu();
+              }}
+              className="min-h-[48px] px-3 py-2.5 bg-surface-container-low text-on-surface comic-btn inline-flex items-center justify-center gap-1.5 font-label text-label-md uppercase cursor-pointer"
+            >
+              <span>Main Menu</span>
+            </button>
+          </div>
         </footer>
       </div>
     </IndieShell>

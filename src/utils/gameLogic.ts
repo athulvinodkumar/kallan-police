@@ -13,7 +13,6 @@ export const DEFAULT_SETTINGS: GameSettings = {
   sfxEnabled: true,
   sfxVolume: 90,
   animationsEnabled: true,
-  malayalamLabels: true,
 };
 
 export const INITIAL_PLAYER_NAMES = [

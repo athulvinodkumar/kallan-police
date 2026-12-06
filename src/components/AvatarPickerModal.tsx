@@ -42,7 +42,7 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="w-full max-w-[390px] indie-card p-5 animate-surface-enter">
+      <div className="w-full max-w-[390px] comic-panel p-5 animate-surface-enter">
         {/* Header */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="min-w-0">
@@ -60,7 +60,7 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
             type="button"
             onClick={handleClose}
             aria-label="Close profile picture picker"
-            className="w-10 h-10 shrink-0 bg-surface text-on-surface indie-btn flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 shrink-0 bg-surface text-on-surface comic-btn flex items-center justify-center cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               close
@@ -150,7 +150,7 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
         <button
           type="button"
           onClick={handleClose}
-          className="w-full min-h-[50px] bg-primary text-on-primary indie-btn font-display text-[18px] tracking-wide cursor-pointer"
+          className="w-full min-h-[50px] bg-primary text-on-primary comic-btn font-display text-[18px] tracking-wide cursor-pointer"
         >
           Done!
         </button>

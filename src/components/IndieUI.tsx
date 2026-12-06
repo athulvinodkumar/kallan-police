@@ -1,13 +1,12 @@
 import React from 'react';
-import { GAME_IMAGES } from '../constants/assets';
 
 interface IndieShellProps {
   children: React.ReactNode;
-  variant?: 'sky' | 'village' | 'emerald' | 'coral';
+  variant?: 'sky' | 'village' | 'emerald' | 'coral' | 'blue';
   className?: string;
 }
 
-/** Ground-up Playful Cartoon – Modern Indie mobile stage */
+/** Zero-Gradient Flat Comic Game Stage */
 export const IndieShell: React.FC<IndieShellProps> = ({
   children,
   variant = 'sky',
@@ -15,29 +14,17 @@ export const IndieShell: React.FC<IndieShellProps> = ({
 }) => {
   const bgClass =
     variant === 'emerald'
-      ? 'bg-gradient-to-b from-[#3EB849] via-[#2F9E3A] to-[#237B2C] text-white'
+      ? 'bg-[#16A34A] text-white'
       : variant === 'coral'
-        ? 'bg-gradient-to-b from-[#EC643B] via-[#D94E26] to-[#B53A17] text-white'
-        : 'indie-sky-bg text-on-surface';
+        ? 'comic-canvas-orange text-white'
+        : variant === 'blue'
+          ? 'comic-canvas-blue text-white'
+          : 'comic-canvas text-on-surface';
 
   return (
     <div
-      className={`min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col border-x-[3px] border-dark-ink ${bgClass} ${className}`}
+      className={`min-h-screen w-full max-w-[430px] mx-auto relative overflow-hidden flex flex-col shadow-[0_0_40px_rgba(41,40,32,0.1)] ${bgClass} ${className}`}
     >
-      {variant === 'village' && (
-        <>
-          <img
-            src={GAME_IMAGES.INDIE_VILLAGE}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-b from-[#9BE2F8]/55 via-transparent to-[#3B2314]/60 pointer-events-none"
-            aria-hidden="true"
-          />
-        </>
-      )}
       <div className="relative z-10 flex-1 flex flex-col">{children}</div>
     </div>
   );
@@ -51,7 +38,7 @@ interface IndieHeaderProps {
   rightSlot?: React.ReactNode;
 }
 
-/** Floating Cozy Timber/Ivory Top Bar */
+/** Bold Flat Comic Top Bar */
 export const IndieHeader: React.FC<IndieHeaderProps> = ({
   title,
   subtitle,
@@ -59,14 +46,14 @@ export const IndieHeader: React.FC<IndieHeaderProps> = ({
   backLabel = 'Back',
   rightSlot,
 }) => (
-  <header className="px-page-margin pt-4 pb-2 flex items-center justify-between gap-3">
+  <header className="px-page-margin pt-4 pb-3 bg-surface-container-low border-b-[3.5px] border-dark-ink flex items-center justify-between gap-3">
     <div className="flex items-center gap-3 min-w-0">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
           aria-label={backLabel}
-          className="w-11 h-11 shrink-0 bg-surface-container-low text-on-surface indie-btn flex items-center justify-center cursor-pointer"
+          className="w-11 h-11 shrink-0 bg-tertiary text-on-tertiary comic-btn flex items-center justify-center cursor-pointer"
         >
           <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
             arrow_back

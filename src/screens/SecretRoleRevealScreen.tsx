@@ -1,13 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GameImage } from '../components/GameImage';
+import { motion } from 'motion/react';
+import { ComicCardBackSvg, ComicRoleCardArt } from '../components/ComicArt';
 import { IndieShell } from '../components/IndieUI';
 import { PlayerAvatar } from '../components/PlayerAvatar';
-import { CornerFlourishes, KasavuDivider } from '../components/TraditionalMotifs';
-import {
-  GAME_IMAGES,
-  getRoleColorClasses,
-  getRoleImage,
-} from '../constants/assets';
+import { getRoleColorClasses } from '../constants/assets';
 import { Player, RoleConfig, RoundPlayerAssignment } from '../types/game';
 import { soundEngine } from '../utils/audio';
 
@@ -17,7 +13,6 @@ interface SecretRoleRevealScreenProps {
   assignments: Record<string, RoundPlayerAssignment>;
   currentRound: number;
   animationsEnabled: boolean;
-  malayalamLabels: boolean;
   onCompleteReveal: () => void;
 }
 
@@ -27,7 +22,6 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
   assignments,
   currentRound,
   animationsEnabled,
-  malayalamLabels,
   onCompleteReveal,
 }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -158,7 +152,7 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
 
   const handleNext = () => {
     if (!hasPeeked) return;
-    soundEngine.playTap();
+    soundEngine.playNextPlayer();
     if (isLastPlayer) {
       onCompleteReveal();
       return;
@@ -185,16 +179,12 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
     rolePointsCopy = `${assignment.initialRolePoints.toLocaleString()} pts for catching Kallan`;
   }
 
-  let malayalamRole = 'പൗരൻ';
-  if (assignment?.initialRoleType === 'police') malayalamRole = 'പോലീസ്';
-  else if (assignment?.initialRoleType === 'kallan') malayalamRole = 'കള്ളൻ';
-
   return (
     <IndieShell variant="sky" className="select-none">
       <div className="flex-1 flex flex-col justify-between px-page-margin py-5">
       {/* Top Progress & Pass-the-Phone Prompt */}
       <header className="text-center flex flex-col items-center gap-1.5 pt-1">
-        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-tertiary text-on-tertiary border-2 border-dark-ink font-stamp text-stamp-sm uppercase tabular-nums shadow-[0_2px_0_#3B2314]">
+        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-tertiary text-on-tertiary border-2 border-dark-ink font-stamp text-stamp-sm uppercase tabular-nums shadow-[0_2px_0_#292820]">
           Round {currentRound} • Chit {currentIdx + 1} of {players.length}
         </span>
         <div className="flex items-center justify-center gap-2.5 mt-1">
@@ -215,40 +205,36 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
       {/* Centre: Interactive Card Stack */}
       <main className="flex-1 flex flex-col items-center justify-center my-3">
         <div className="relative w-full max-w-[310px] h-[440px]">
-          {/* Underneath: Secret Role Card */}
-          <div
-            className={`transition-opacity duration-150 absolute inset-0 indie-card p-5 flex flex-col items-center justify-between text-center ${
-              underlayVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          {/* Underneath: Secret Role Card (springs forward when revealed) */}
+          <motion.div
+            animate={{
+              opacity: underlayVisible ? 1 : 0,
+              scale: underlayVisible ? 1 : 0.92,
+            }}
+            transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+            className={`absolute inset-0 comic-panel p-5 flex flex-col items-center justify-between text-center ${
+              underlayVisible ? '' : 'pointer-events-none'
             }`}
           >
-            <CornerFlourishes />
             <div className="flex flex-col items-center gap-1">
               <span
-                className={`font-stamp text-stamp-sm ${roleColor.containerBg} ${roleColor.containerText} border-2 border-dark-ink px-3.5 py-0.5 rounded-full uppercase -rotate-1`}
+                className={`font-stamp text-stamp-sm ${roleColor.containerBg} ${roleColor.containerText} border-2 border-dark-ink px-3.5 py-0.5 rounded-sm uppercase -rotate-1 shadow-[2px_2px_0_#292820]`}
               >
                 {assignment?.initialRoleType === 'custom'
                   ? 'Special Citizen'
                   : 'Secret Role'}
               </span>
-              {malayalamLabels && (
-                <span className="font-malayalam text-[13px] font-bold text-on-surface-variant">
-                  {malayalamRole}
-                </span>
-              )}
             </div>
 
             <div className="flex flex-col items-center gap-2.5 my-auto">
-              <div className="relative p-1 bg-surface border-[2.5px] border-dark-ink rounded-2xl shadow-[0_3px_0_#3B2314]">
-                <GameImage
-                  src={getRoleImage(assignment?.initialRoleType ?? 'citizen')}
-                  alt={`${assignment?.initialRoleName ?? 'Role'} illustration`}
-                  className="w-36 h-36 rounded-xl border-2 border-dark-ink object-cover"
-                  fallbackLabel={assignment?.initialRoleName}
-                  fallbackIcon="theater_comedy"
+              <div className="relative">
+                <ComicRoleCardArt
+                  roleType={assignment?.initialRoleType ?? 'citizen'}
+                  className="w-36 h-36 block"
                 />
                 {assignment?.initialRoleType === 'custom' && assignment.initialRoleIcon && (
                   <span
-                    className={`absolute -bottom-2 -right-2 w-9 h-9 rounded-full ${roleColor.bg} ${roleColor.text} border-2 border-dark-ink shadow-[0_2px_0_#3B2314] flex items-center justify-center`}
+                    className={`absolute -bottom-2 -right-2 w-9 h-9 rounded-full ${roleColor.bg} ${roleColor.text} border-[2.5px] border-dark-ink shadow-[2px_2px_0_#292820] flex items-center justify-center`}
                   >
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                       {assignment.initialRoleIcon}
@@ -259,25 +245,45 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
               <h2 className="font-display text-display-lg-mobile text-on-surface">
                 {assignment?.initialRoleName}
               </h2>
-              <KasavuDivider className="max-w-[160px]" />
               <p className="font-body text-body-md text-on-surface-variant max-w-[235px]">
                 {roleConfig?.description}
               </p>
-              {informantTipPlayer && (
-                <div className="bg-primary-container text-on-primary-container border-2 border-dark-ink rounded-xl px-3 py-1 text-[12px] font-body">
-                  <strong>Whispered Tip:</strong> {informantTipPlayer.name} is{' '}
-                  <em>not</em> the Kallan!
-                </div>
-              )}
+              {/* Fixed-footprint tip slot so all role cards have identical height */}
+              <div
+                className={`w-full border-2 border-dark-ink rounded-lg px-3 py-1.5 text-[12px] font-body ${
+                  informantTipPlayer
+                    ? 'bg-primary-container text-on-primary-container'
+                    : 'bg-surface-container text-on-surface-variant'
+                }`}
+              >
+                {informantTipPlayer ? (
+                  <>
+                    <strong>Whispered Tip:</strong> {informantTipPlayer.name} is{' '}
+                    <em>not</em> the Kallan!
+                  </>
+                ) : assignment?.initialRoleType === 'kallan' ? (
+                  <>
+                    <strong>Tip:</strong> Act natural &amp; blend in!
+                  </>
+                ) : assignment?.initialRoleType === 'police' ? (
+                  <>
+                    <strong>Tip:</strong> Watch who avoids eye contact!
+                  </>
+                ) : (
+                  <>
+                    <strong>Tip:</strong> Share your suspicions carefully!
+                  </>
+                )}
+              </div>
             </div>
 
-            <div className="w-full py-2 px-3 bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-xl font-label text-label-md tabular-nums shadow-[0_2px_0_#3B2314]">
+            <div className="w-full py-2 px-3 bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-lg font-label text-label-md tabular-nums shadow-[2px_2px_0_#292820]">
               <span>{rolePointsCopy}</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* On Top: Card Back */}
-          <div
+          {/* On Top: Flat-Vector Split Lightning Card Back */}
+          <motion.div
             role={identityConfirmed ? 'button' : undefined}
             tabIndex={identityConfirmed ? 0 : -1}
             aria-label={`Swipe up or hold to peek ${player.name}'s secret role`}
@@ -291,32 +297,29 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
             onPointerCancel={endPeek}
             onKeyDown={handleKeyDown}
             onKeyUp={handleKeyUp}
-            style={{ transform: `translateY(${dragY}px)` }}
-            className={`${
-              (!dragging || holding) && animationsEnabled ? 'card-spring' : ''
-            } z-20 absolute inset-0 rounded-[24px] border-[3px] border-dark-ink bg-primary shadow-[0_7px_0_#3B2314] ${
+            animate={{
+              y: dragY,
+              rotate: dragY < -10 ? Math.max(-4, dragY * 0.012) : 0,
+              scale: dragging && !holding ? 1.02 : 1,
+            }}
+            transition={
+              dragging && !holding
+                ? { type: 'tween', duration: 0.04 }
+                : { type: 'spring', stiffness: 420, damping: 24 }
+            }
+            className={`z-20 absolute inset-0 rounded-[14px] border-[3.5px] border-dark-ink bg-primary shadow-[5px_5px_0_#292820] ${
               identityConfirmed ? 'cursor-grab active:cursor-grabbing' : ''
             } touch-none overflow-hidden flex flex-col justify-between focus:outline-none focus-visible:ring-4 focus-visible:ring-tertiary`}
           >
-            <GameImage
-              src={GAME_IMAGES.CARD_BACK}
-              alt="Traditional Kerala patterned playing card back"
-              className="w-full h-full object-cover pointer-events-none"
-              fallbackLabel="Kallan & Police"
-              fallbackIcon="playing_cards"
-            />
-            <div
-              className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-white/35 pointer-events-none"
-              aria-hidden="true"
-            />
+            <ComicCardBackSvg className="w-full h-full pointer-events-none" />
 
             {!identityConfirmed ? (
-              <div className="absolute inset-0 bg-dark-ink/65 backdrop-blur-[2px] flex flex-col items-center justify-center p-5 text-center gap-3">
-                <span className="font-stamp text-stamp-sm bg-tertiary text-on-tertiary border-2 border-dark-ink px-3.5 py-1 rounded-full uppercase shadow-[0_2px_0_#3B2314]">
+              <div className="absolute inset-0 bg-dark-ink/80 flex flex-col items-center justify-center p-5 text-center gap-3">
+                <span className="font-stamp text-stamp-sm bg-tertiary text-on-tertiary border-2 border-dark-ink px-3.5 py-1 rounded-sm uppercase shadow-[2px_2px_0_#292820] -rotate-2">
                   Privacy Lock
                 </span>
-                <p className="font-display text-[22px] text-white">
-                  Hand phone to {player.name}
+                <p className="font-display text-[26px] text-white">
+                  Pass to {player.name}
                 </p>
                 <button
                   type="button"
@@ -324,13 +327,13 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
                     soundEngine.playTap();
                     setIdentityConfirmed(true);
                   }}
-                  className="min-h-[48px] px-5 py-2.5 bg-tertiary text-on-tertiary indie-btn font-label text-label-md uppercase tracking-wider cursor-pointer"
+                  className="min-h-[48px] px-5 py-2.5 bg-tertiary text-on-tertiary comic-btn font-label text-label-md uppercase tracking-wider cursor-pointer"
                 >
                   I am {player.name} • Unlock
                 </button>
               </div>
             ) : (
-              <div className="absolute bottom-3 left-3 right-3 bg-surface-container-low border-[2.5px] border-dark-ink rounded-2xl py-2 px-3 flex items-center justify-center gap-2 shadow-[0_3px_0_#3B2314] pointer-events-none">
+              <div className="absolute bottom-3 left-3 right-3 bg-surface-container-low border-[3px] border-dark-ink rounded-lg py-2 px-3 flex items-center justify-center gap-2 shadow-[3px_3px_0_#292820] pointer-events-none">
                 <span
                   className={`material-symbols-outlined text-[20px] text-primary ${
                     animationsEnabled ? 'animate-bounce' : ''
@@ -344,7 +347,7 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
                 </span>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </main>
 
@@ -363,10 +366,10 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
           type="button"
           disabled={!hasPeeked}
           onClick={handleNext}
-          className={`w-full min-h-[54px] px-6 py-3 inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide ${
+          className={`w-full min-h-[54px] px-6 py-3 inline-flex items-center justify-center gap-2 font-display text-[22px] tracking-wider ${
             hasPeeked
-              ? 'bg-primary text-on-primary indie-btn cursor-pointer'
-              : 'bg-surface-container-high text-on-surface-variant border-[3px] border-outline rounded-[18px] opacity-60 cursor-not-allowed'
+              ? 'bg-primary text-on-primary comic-btn cursor-pointer'
+              : 'bg-surface-container-high text-on-surface-variant border-[3px] border-outline rounded-xl opacity-60 cursor-not-allowed'
           }`}
         >
           <span>

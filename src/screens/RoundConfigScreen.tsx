@@ -38,7 +38,7 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
 
       <main className="flex-1 px-page-margin py-4 flex flex-col gap-4">
         {/* Number of Rounds */}
-        <section className="indie-card p-5 text-center">
+        <section className="comic-panel p-5 text-center">
           <span className="font-stamp text-stamp-sm bg-tertiary text-on-tertiary border-2 border-dark-ink px-3 py-0.5 rounded-full uppercase inline-block mb-3">
             Number of Rounds
           </span>
@@ -53,7 +53,7 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
               }}
               disabled={totalRounds <= 1}
               aria-label="Decrease rounds"
-              className="w-12 h-12 bg-surface indie-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
+              className="w-12 h-12 bg-surface comic-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                 remove
@@ -72,7 +72,7 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
               }}
               disabled={totalRounds >= 15}
               aria-label="Increase rounds"
-              className="w-12 h-12 bg-tertiary text-on-tertiary indie-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
+              className="w-12 h-12 bg-tertiary text-on-tertiary comic-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
                 add
@@ -85,7 +85,7 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
         </section>
 
         {/* Investigation Timer */}
-        <section className="indie-card p-5">
+        <section className="comic-panel p-5">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h2 className="font-title text-title-lg text-on-surface">Investigation Timer</h2>
@@ -111,7 +111,7 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
                   aria-pressed={selected}
                   className={`min-h-[46px] font-label text-label-md tabular-nums cursor-pointer ${
                     selected
-                      ? 'bg-primary text-on-primary indie-btn'
+                      ? 'bg-primary text-on-primary comic-btn'
                       : 'bg-surface text-on-surface border-2 border-dark-ink rounded-2xl'
                   }`}
                 >
@@ -123,7 +123,7 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
         </section>
 
         {/* Rule Summary */}
-        <section className="indie-panel p-4 flex items-start gap-3">
+        <section className="comic-panel-sm p-4 flex items-start gap-3">
           <PalmScrollIcon className="w-5 h-5 shrink-0 mt-0.5" />
           <p className="font-body text-body-md text-on-surface-variant">
             If the Police guesses wrong or the timer expires, the Police badge passes to the
@@ -139,7 +139,7 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
             soundEngine.playTap();
             onStartMatch();
           }}
-          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
+          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary comic-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
         >
           <span>Start Round 1!</span>
           <span className="material-symbols-outlined text-[22px]" aria-hidden="true">

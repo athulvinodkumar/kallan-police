@@ -56,7 +56,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
 
   const handleAddPlayer = () => {
     if (players.length >= 12) return;
-    soundEngine.playTap();
+    soundEngine.playAddPlayer();
     const nextIdx = players.length + 1;
     const newPlayer: Player = {
       id: `p-${Date.now()}-${nextIdx}`,
@@ -71,13 +71,13 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
 
   const handleRemoveLastPlayer = () => {
     if (players.length <= 3) return;
-    soundEngine.playTap();
+    soundEngine.playRemovePlayer();
     onUpdatePlayers(players.slice(0, -1));
   };
 
   const handleRemovePlayerById = (id: string) => {
     if (players.length <= 3) return;
-    soundEngine.playTap();
+    soundEngine.playRemovePlayer();
     onUpdatePlayers(players.filter((p) => p.id !== id));
   };
 
@@ -118,7 +118,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
       {/* Scrollable Content */}
       <main className="flex-1 overflow-y-auto px-page-margin py-3 pb-28 flex flex-col gap-4">
         {/* Player Count Stepper */}
-        <section className="indie-card p-4 flex items-center justify-between gap-4">
+        <section className="comic-panel p-4 flex items-center justify-between gap-4">
           <div>
             <span className="font-stamp text-stamp-sm text-on-surface-variant uppercase block">
               Player Count
@@ -133,7 +133,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               onClick={handleRemoveLastPlayer}
               disabled={players.length <= 3}
               aria-label="Decrease players"
-              className="w-11 h-11 bg-surface indie-btn disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 bg-surface comic-btn disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                 remove
@@ -147,7 +147,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               onClick={handleAddPlayer}
               disabled={players.length >= 12}
               aria-label="Increase players"
-              className="w-11 h-11 bg-tertiary text-on-tertiary indie-btn disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
+              className="w-11 h-11 bg-tertiary text-on-tertiary comic-btn disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
                 add
@@ -173,7 +173,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               return (
                 <div
                   key={player.id}
-                  className="flex items-center gap-2.5 indie-panel p-2.5"
+                  className="flex items-center gap-2.5 comic-panel-sm p-2.5"
                 >
                   <span className="font-stamp text-stamp-sm bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-full w-7 h-7 flex items-center justify-center shrink-0 tabular-nums">
                     {idx + 1}
@@ -234,7 +234,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
             type="button"
             onClick={handleAddPlayer}
             disabled={players.length >= 12}
-            className="w-full min-h-[48px] px-4 py-2.5 bg-tertiary text-on-tertiary indie-btn disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
+            className="w-full min-h-[48px] px-4 py-2.5 bg-tertiary text-on-tertiary comic-btn disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               person_add
@@ -244,7 +244,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
         </section>
 
         {/* Collapsible Roles & Presets Section */}
-        <section className="indie-card overflow-hidden">
+        <section className="comic-panel overflow-hidden">
           <button
             type="button"
             onClick={() => {
@@ -277,7 +277,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                   }}
                   className={`min-h-[40px] px-2.5 py-1.5 rounded-xl border-2 border-dark-ink text-center font-label text-label-sm cursor-pointer transition-colors ${
                     !roles.some((r) => r.id === 'role-raja')
-                      ? 'bg-primary text-on-primary shadow-[0_2px_0_#3B2314]'
+                      ? 'bg-primary text-on-primary shadow-[0_2px_0_#292820]'
                       : 'bg-surface-container-low text-on-surface'
                   }`}
                 >
@@ -291,7 +291,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                   }}
                   className={`min-h-[40px] px-2.5 py-1.5 rounded-xl border-2 border-dark-ink text-center font-label text-label-sm cursor-pointer transition-colors ${
                     roles.some((r) => r.id === 'role-raja')
-                      ? 'bg-primary text-on-primary shadow-[0_2px_0_#3B2314]'
+                      ? 'bg-primary text-on-primary shadow-[0_2px_0_#292820]'
                       : 'bg-surface-container-low text-on-surface'
                   }`}
                 >
@@ -357,7 +357,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
                   soundEngine.playTap();
                   onOpenRoleConfig();
                 }}
-                className="w-full min-h-[44px] bg-surface-container-low indie-btn flex items-center justify-center gap-1.5 font-label text-label-md text-on-surface cursor-pointer"
+                className="w-full min-h-[44px] bg-surface-container-low comic-btn flex items-center justify-center gap-1.5 font-label text-label-md text-on-surface cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   tune
@@ -369,7 +369,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
         </section>
 
         {/* Round Configuration Summary */}
-        <section className="indie-card p-4 flex items-center justify-between gap-4">
+        <section className="comic-panel p-4 flex items-center justify-between gap-4">
           <div>
             <span className="font-title text-title-md text-on-surface block">Rounds</span>
             <button
@@ -394,7 +394,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               }}
               disabled={totalRounds <= 1}
               aria-label="Decrease rounds"
-              className="w-10 h-10 bg-surface indie-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 bg-surface comic-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                 remove
@@ -413,7 +413,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
               }}
               disabled={totalRounds >= 15}
               aria-label="Increase rounds"
-              className="w-10 h-10 bg-surface indie-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 bg-surface comic-btn disabled:opacity-45 flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                 add
@@ -431,7 +431,7 @@ export const PlayerSetupScreen: React.FC<PlayerSetupScreenProps> = ({
             soundEngine.playTap();
             onContinue();
           }}
-          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
+          className="w-full min-h-[54px] px-6 py-3 bg-primary text-on-primary comic-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
         >
           <span>Deal Round 1!</span>
           <span className="material-symbols-outlined text-[22px]" aria-hidden="true">

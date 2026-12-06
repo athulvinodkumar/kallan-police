@@ -1,4 +1,9 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import {
+  ComicStaggerContainer,
+  comicStaggerItemVariants,
+} from '../components/ComicMotion';
 import { IndieShell } from '../components/IndieUI';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import { CornerFlourishes, QuickMuteButton } from '../components/TraditionalMotifs';
@@ -11,7 +16,6 @@ interface RoundScoreboardScreenProps {
   totalRounds: number;
   history: RoundHistoryEntry[];
   musicEnabled: boolean;
-  malayalamLabels: boolean;
   onToggleMusic: () => void;
   onNextAction: () => void;
 }
@@ -22,7 +26,6 @@ export const RoundScoreboardScreen: React.FC<RoundScoreboardScreenProps> = ({
   totalRounds,
   history,
   musicEnabled,
-  malayalamLabels,
   onToggleMusic,
   onNextAction,
 }) => {
@@ -38,7 +41,7 @@ export const RoundScoreboardScreen: React.FC<RoundScoreboardScreenProps> = ({
       <header className="px-page-margin pt-4 pb-3 border-b-[3px] border-dark-ink bg-surface-container-low/90 flex items-center justify-between gap-2">
         <div>
           <span className="font-stamp text-stamp-sm text-on-surface-variant uppercase block tabular-nums">
-            {malayalamLabels ? `കണക്ക് • Round ${currentRound} of ${totalRounds}` : `Round ${currentRound} of ${totalRounds}`}
+            Round {currentRound} of {totalRounds}
           </span>
           <h1 className="font-headline text-headline-lg-mobile text-on-surface leading-none mt-1">
             Scoreboard
@@ -46,7 +49,7 @@ export const RoundScoreboardScreen: React.FC<RoundScoreboardScreenProps> = ({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <QuickMuteButton musicEnabled={musicEnabled} onToggle={onToggleMusic} />
-          <span className="bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-full px-3 py-1 font-label text-label-sm tabular-nums whitespace-nowrap shadow-[0_2px_0_#3B2314]">
+          <span className="bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-full px-3 py-1 font-label text-label-sm tabular-nums whitespace-nowrap shadow-[0_2px_0_#292820]">
             {roundsLeft === 0 ? 'Complete!' : `${roundsLeft} Left`}
           </span>
         </div>
@@ -54,15 +57,17 @@ export const RoundScoreboardScreen: React.FC<RoundScoreboardScreenProps> = ({
 
       {/* Scoreboard List */}
       <main className="flex-1 overflow-y-auto px-page-margin py-4 pb-28 flex flex-col gap-3">
-        {sortedPlayers.map((player, idx) => {
-          const isLeader = idx === 0;
-          return (
-            <article
-              key={player.id}
-              className={`p-3 flex items-center justify-between gap-3 ${
-                isLeader ? 'indie-card bg-tertiary-container' : 'indie-panel'
-              }`}
-            >
+        <ComicStaggerContainer className="flex flex-col gap-3">
+          {sortedPlayers.map((player, idx) => {
+            const isLeader = idx === 0;
+            return (
+              <motion.article
+                key={player.id}
+                variants={comicStaggerItemVariants}
+                className={`p-3 flex items-center justify-between gap-3 ${
+                  isLeader ? 'comic-panel bg-tertiary-container' : 'comic-panel-sm'
+                }`}
+              >
               <div className="flex items-center gap-3 min-w-0">
                 <span
                   className={`font-stamp text-stamp-md w-8 h-8 rounded-full flex items-center justify-center shrink-0 tabular-nums border-2 border-dark-ink ${
@@ -97,12 +102,13 @@ export const RoundScoreboardScreen: React.FC<RoundScoreboardScreenProps> = ({
               <span className="font-display text-[22px] text-on-surface tabular-nums shrink-0">
                 {player.totalScore.toLocaleString()}
               </span>
-            </article>
-          );
-        })}
+              </motion.article>
+            );
+          })}
+        </ComicStaggerContainer>
 
         {/* Expandable Round History */}
-        <section className="relative indie-card overflow-hidden mt-1">
+        <section className="relative comic-panel overflow-hidden mt-1">
           <CornerFlourishes />
           <button
             type="button"
@@ -135,7 +141,7 @@ export const RoundScoreboardScreen: React.FC<RoundScoreboardScreenProps> = ({
                 history.map((entry) => (
                   <div
                     key={entry.roundNumber}
-                    className="indie-row-divider pb-2 flex items-center justify-between gap-2 text-body-md"
+                    className="comic-divider-row pb-2 flex items-center justify-between gap-2 text-body-md"
                   >
                     <span className="font-body text-body-md text-on-surface">
                       <strong>Round {entry.roundNumber}:</strong> {entry.summaryText}
@@ -159,7 +165,7 @@ export const RoundScoreboardScreen: React.FC<RoundScoreboardScreenProps> = ({
             soundEngine.playTap();
             onNextAction();
           }}
-          className="flex-1 min-h-[54px] px-5 py-3 bg-primary text-on-primary indie-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
+          className="flex-1 min-h-[54px] px-5 py-3 bg-primary text-on-primary comic-btn inline-flex items-center justify-center gap-2 font-display text-[19px] tracking-wide cursor-pointer"
         >
           <span>
             {isFinalRound ? 'Final Results!' : `Start Round ${currentRound + 1}`}

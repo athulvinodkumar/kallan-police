@@ -1,4 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import {
+  ComicStaggerContainer,
+  comicStaggerItemVariants,
+} from '../components/ComicMotion';
 import { IndieShell } from '../components/IndieUI';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import {
@@ -16,7 +21,6 @@ interface PoliceInvestigationScreenProps {
   timerSeconds: number;
   animationsEnabled: boolean;
   musicEnabled: boolean;
-  malayalamLabels: boolean;
   onToggleMusic: () => void;
   onAccuse: (suspectId: string, elapsedSeconds: number) => void;
   onTimeout: (elapsedSeconds: number) => void;
@@ -28,13 +32,13 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
   timerSeconds,
   animationsEnabled,
   musicEnabled,
-  malayalamLabels,
   onToggleMusic,
   onAccuse,
   onTimeout,
 }) => {
   const [selectedSuspectId, setSelectedSuspectId] = useState<string | null>(null);
   const [secsLeft, setSecsLeft] = useState(timerSeconds);
+  const [paused, setPaused] = useState(false);
   const timedOutRef = useRef(false);
 
   const selectedSuspect = suspects.find((s) => s.id === selectedSuspectId) ?? null;
@@ -42,10 +46,12 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
   useEffect(() => {
     setSecsLeft(timerSeconds);
     setSelectedSuspectId(null);
+    setPaused(false);
     timedOutRef.current = false;
   }, [activePolice.id, timerSeconds]);
 
   useEffect(() => {
+    if (paused) return;
     const interval = window.setInterval(() => {
       setSecsLeft((prev) => {
         if (prev <= 1) {
@@ -63,7 +69,7 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
     }, 1000);
 
     return () => window.clearInterval(interval);
-  }, [activePolice.id, timerSeconds, onTimeout]);
+  }, [activePolice.id, timerSeconds, paused, onTimeout]);
 
   const isUrgent = secsLeft <= 10;
 
@@ -80,7 +86,7 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
       <header className="px-page-margin pt-4 pb-3 border-b-[3px] border-dark-ink bg-surface-container-low/90 flex items-center justify-between gap-2.5">
         <div className="min-w-0">
           <span className="font-stamp text-stamp-sm text-on-surface-variant uppercase block truncate">
-            {malayalamLabels ? `പോലീസ് • ${activePolice.name}` : `Police • ${activePolice.name}`}
+            Police • {activePolice.name}
           </span>
           <h1 className="font-headline text-headline-lg-mobile text-on-surface leading-none mt-1">
             Find the Kallan!
@@ -89,15 +95,35 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
 
         <div className="flex items-center gap-2 shrink-0">
           <QuickMuteButton musicEnabled={musicEnabled} onToggle={onToggleMusic} />
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playTap();
+              setPaused((prev) => !prev);
+            }}
+            aria-label={paused ? 'Resume timer' : 'Pause timer for discussion'}
+            title={paused ? 'Resume' : 'Pause to debate'}
+            className={`w-10 h-10 shrink-0 comic-btn inline-flex items-center justify-center cursor-pointer ${
+              paused ? 'bg-tertiary text-on-tertiary' : 'bg-surface-container-low text-on-surface'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+              {paused ? 'play_arrow' : 'pause'}
+            </span>
+          </button>
           <div
-            className={`px-3 py-2 rounded-2xl border-[2.5px] border-dark-ink shadow-[0_3px_0_#3B2314] flex items-center gap-1.5 transition-colors ${
-              isUrgent
-                ? `bg-secondary text-on-secondary ${animationsEnabled ? 'animate-pulse' : ''}`
-                : 'bg-tertiary text-on-tertiary'
+            className={`px-3 py-2 rounded-2xl border-[2.5px] border-dark-ink shadow-[0_3px_0_#292820] flex items-center gap-1.5 transition-colors ${
+              paused
+                ? 'bg-surface-container text-on-surface-variant'
+                : isUrgent
+                  ? `bg-secondary text-on-secondary ${animationsEnabled ? 'animate-pulse' : ''}`
+                  : 'bg-tertiary text-on-tertiary'
             }`}
           >
             <BrassSandglassIcon className="w-5 h-5 shrink-0" />
-            <span className="font-title text-title-lg tabular-nums">{formattedTime}</span>
+            <span className="font-title text-title-lg tabular-nums">
+              {paused ? 'PAUSED' : formattedTime}
+            </span>
           </div>
         </div>
       </header>
@@ -105,7 +131,7 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
       {/* Main Investigation Area */}
       <main className="flex-1 px-page-margin py-4 pb-36 flex flex-col gap-4">
         {/* Police Banner */}
-        <section className="bg-primary text-on-primary border-[3px] border-dark-ink rounded-[22px] p-3.5 shadow-[0_5px_0_#3B2314] flex items-center gap-3">
+        <section className="bg-primary text-on-primary border-[3px] border-dark-ink rounded-[22px] p-3.5 shadow-[0_5px_0_#292820] flex items-center gap-3">
           <div className="relative shrink-0">
             <PlayerAvatar
               avatarIndex={activePolice.avatarIndex}
@@ -127,30 +153,42 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
         </section>
 
         {/* Two-Column Suspect Grid */}
-        <section className="grid grid-cols-2 gap-3">
+        <ComicStaggerContainer className="grid grid-cols-2 gap-3">
           {suspects.map((suspect, idx) => {
             const isSelected = selectedSuspectId === suspect.id;
             const isSpanTwo = isOddSuspectCount && idx === suspects.length - 1;
 
             return (
-              <button
+              <motion.button
                 key={suspect.id}
                 type="button"
+                variants={comicStaggerItemVariants}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => {
-                  soundEngine.playTap();
+                  soundEngine.playPlayerSelect();
                   setSelectedSuspectId(suspect.id);
                 }}
                 aria-pressed={isSelected}
-                className={`p-3 transition-all duration-press-tactile active:translate-y-[2px] cursor-pointer ${
+                className={`relative p-3 cursor-pointer ${
                   isSelected
-                    ? 'bg-tertiary-container border-[3px] border-dark-ink rounded-[22px] ring-4 ring-tertiary/60 shadow-[0_5px_0_#3B2314]'
-                    : 'indie-card hover:bg-surface'
+                    ? 'bg-tertiary-container border-[3.5px] border-dark-ink rounded-[14px] ring-4 ring-tertiary/70 shadow-[5px_5px_0_#292820]'
+                    : 'comic-panel hover:bg-surface'
                 } ${
                   isSpanTwo
                     ? 'col-span-2 flex items-center justify-center gap-3 min-h-[84px]'
                     : 'flex flex-col items-center text-center gap-2 min-h-[136px]'
                 }`}
               >
+                {isSelected && (
+                  <motion.span
+                    initial={{ scale: 1.8, rotate: -12, opacity: 0 }}
+                    animate={{ scale: 1, rotate: -6, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                    className="absolute -top-2.5 -right-2 bg-secondary text-white border-2 border-dark-ink px-2 py-0.5 rounded-sm font-stamp text-[11px] shadow-[2px_2px_0_#292820]"
+                  >
+                    SUSPECT!
+                  </motion.span>
+                )}
                 <PlayerAvatar
                   avatarIndex={suspect.avatarIndex}
                   alt={suspect.name}
@@ -170,10 +208,10 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
                     {isSelected ? 'ACCUSED!' : 'Tap to suspect'}
                   </span>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
-        </section>
+        </ComicStaggerContainer>
       </main>
 
       {/* Bottom Confirmation Panel */}
@@ -196,7 +234,7 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
                 soundEngine.playTap();
                 setSelectedSuspectId(null);
               }}
-              className="min-h-[48px] bg-surface text-on-surface indie-btn font-label text-label-lg uppercase cursor-pointer"
+              className="min-h-[48px] bg-surface text-on-surface comic-btn font-label text-label-lg uppercase cursor-pointer"
             >
               Cancel
             </button>
@@ -207,7 +245,7 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
                 const elapsed = Math.max(1, timerSeconds - secsLeft);
                 onAccuse(selectedSuspect.id, elapsed);
               }}
-              className="min-h-[48px] bg-secondary text-on-secondary indie-btn font-label text-label-lg uppercase cursor-pointer"
+              className="min-h-[48px] bg-secondary text-on-secondary comic-btn font-label text-label-lg uppercase cursor-pointer"
             >
               Accuse!
             </button>
