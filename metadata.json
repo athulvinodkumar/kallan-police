@@ -1,0 +1,6 @@
+{
+  "name": "Kallan & Police",
+  "description": "Kerala pass-and-play party game of secret roles, sharp eyes, and a village chase on one shared phone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Round Configuration — Kallan &amp; Police</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac7b31b9f034474a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment-cream': '#F2E7D0',
+        'forest-green': '#254C3A',
+        'terracotta': '#A84F38',
+        'muted-mustard': '#D3A94E',
+        'dark-ink': '#302D26',
+        'primary': '#254C3A',
+        'on-primary': '#FBF0D8',
+        'primary-container': '#C1ECD4',
+        'on-primary-container': '#002114',
+        'secondary': '#A84F38',
+        'on-secondary': '#FFFBFF',
+        'secondary-container': '#FFDBD2',
+        'on-secondary-container': '#3C0800',
+        'tertiary': '#D3A94E',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFDEA0',
+        'on-tertiary-container': '#261A00',
+        'surface': '#F2E7D0',
+        'on-surface': '#302D26',
+        'surface-container-low': '#FBF0D8',
+        'surface-container': '#ECE1CB',
+        'surface-container-high': '#E0D4BC',
+        'on-surface-variant': '#4D4636',
+        'outline': '#7E7663',
+        'outline-variant': '#D0C6B0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'stamp': ['"Special Elite"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'stamp-md': ['14px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'stamp-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press-tactile': '100ms',
+        'card-spring': '420ms',
+        'shake-wrong': '380ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'press-tactile': '0ms',
+        'card-spring': '0ms',
+        'shake-wrong': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-tactile': 'ease-out',
+        'card-spring': 'cubic-bezier(0.22, 1.28, 0.36, 1)',
+        'shake-wrong': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=DM+Serif+Display&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col justify-between relative border-x border-outline-variant">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-5 pb-3 flex items-center gap-3 border-b border-outline-variant">
+      <a href="../player-setup/PlayerSetup.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Player Setup" class="w-11 h-11 shrink-0 bg-surface-container-low text-on-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase leading-none">Match Rules</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">Rounds &amp; investigation timer</p>
+      </div>
+    </header>
+
+    <!-- Main Configuration -->
+    <main class="flex-1 px-page-margin py-6 flex flex-col gap-5">
+
+      <!-- Number of Rounds -->
+      <section class="bg-surface-container-low border-2 border-dark-ink rounded-xl p-5 shadow-[0_4px_0_#302D26] text-center">
+        <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm bg-tertiary-container text-on-tertiary-container border border-dark-ink px-2.5 py-0.5 rounded-sm uppercase inline-block mb-3">Number of Rounds</span>
+        <div class="flex items-center justify-center gap-6 my-2">
+          <button id="decRound" type="button" aria-label="Decrease rounds" class="w-14 h-14 bg-surface border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">remove</span>
+          </button>
+          <span id="roundVal" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface w-16 text-center tabular-nums">5</span>
+          <button id="incRound" type="button" aria-label="Increase rounds" class="w-14 h-14 bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-2">Estimated match time: ~12 mins</p>
+      </section>
+
+      <!-- Investigation Timer -->
+      <section class="bg-surface-container-low border-2 border-dark-ink rounded-xl p-5 shadow-[0_4px_0_#302D26]">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Investigation Timer</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Seconds per Police turn</p>
+          </div>
+          <span id="timerVal" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">45s</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" data-sec="30" class="timer-chip min-h-[44px] bg-surface border-2 border-dark-ink rounded-md font-label text-label-lg tabular-nums">30s</button>
+          <button type="button" data-sec="45" class="timer-chip min-h-[44px] bg-primary text-on-primary border-2 border-dark-ink rounded-md font-label text-label-lg tabular-nums">45s</button>
+          <button type="button" data-sec="60" class="timer-chip min-h-[44px] bg-surface border-2 border-dark-ink rounded-md font-label text-label-lg tabular-nums">60s</button>
+        </div>
+      </section>
+
+      <!-- Scoring Rule Summary -->
+      <section class="bg-surface-container border-2 border-dark-ink rounded-lg p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-[22px] text-on-surface shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          If the Police guesses wrong or the timer expires, the Police badge transfers to the accused player and the chase continues.
+        </p>
+      </section>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="px-page-margin py-4 border-t-2 border-dark-ink bg-surface">
+      <a href="../secret-role-reveal/SecretRoleReveal.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] px-6 py-3 bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_4px_0_#302D26] inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase tracking-wider">
+        <span data-design-text-token="label-lg">Start Round 1</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">playing_cards</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    let r = 5;
+    const roundVal = document.getElementById('roundVal');
+    document.getElementById('incRound').addEventListener('click', () => { if (r < 15) { r++; roundVal.textContent = r; } });
+    document.getElementById('decRound').addEventListener('click', () => { if (r > 1) { r--; roundVal.textContent = r; } });
+
+    const timerVal = document.getElementById('timerVal');
+    document.querySelectorAll('.timer-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.timer-chip').forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface', 'text-on-surface');
+        });
+        btn.classList.remove('bg-surface', 'text-on-surface');
+        btn.classList.add('bg-primary', 'text-on-primary');
+        timerVal.textContent = btn.dataset.sec + 's';
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Custom Role Configuration — Kallan &amp; Police</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac7b31b9f034474a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment-cream': '#F2E7D0',
+        'forest-green': '#254C3A',
+        'terracotta': '#A84F38',
+        'muted-mustard': '#D3A94E',
+        'dark-ink': '#302D26',
+        'primary': '#254C3A',
+        'on-primary': '#FBF0D8',
+        'primary-container': '#C1ECD4',
+        'on-primary-container': '#002114',
+        'secondary': '#A84F38',
+        'on-secondary': '#FFFBFF',
+        'secondary-container': '#FFDBD2',
+        'on-secondary-container': '#3C0800',
+        'tertiary': '#D3A94E',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFDEA0',
+        'on-tertiary-container': '#261A00',
+        'surface': '#F2E7D0',
+        'on-surface': '#302D26',
+        'surface-container-low': '#FBF0D8',
+        'surface-container': '#ECE1CB',
+        'surface-container-high': '#E0D4BC',
+        'on-surface-variant': '#4D4636',
+        'outline': '#7E7663',
+        'outline-variant': '#D0C6B0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'stamp': ['"Special Elite"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'stamp-md': ['14px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'stamp-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press-tactile': '100ms',
+        'card-spring': '420ms',
+        'shake-wrong': '380ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'press-tactile': '0ms',
+        'card-spring': '0ms',
+        'shake-wrong': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-tactile': 'ease-out',
+        'card-spring': 'cubic-bezier(0.22, 1.28, 0.36, 1)',
+        'shake-wrong': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=DM+Serif+Display&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col relative border-x border-outline-variant">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-5 pb-3 flex items-center gap-3 border-b border-outline-variant">
+      <a href="../player-setup/PlayerSetup.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Player Setup" class="w-11 h-11 shrink-0 bg-surface-container-low text-on-surface border-2 border-dark-ink rounded-DEFAULT shadow-[0_2px_0_#302D26] inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase leading-none">Customise Roles</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">Edit names, points &amp; deck colours</p>
+      </div>
+    </header>
+
+    <!-- Scrollable Role Cards -->
+    <main class="flex-1 overflow-y-auto px-page-margin py-4 pb-28 flex flex-col gap-4">
+
+      <!-- Role 1: Police -->
+      <article class="bg-surface-container-low border-2 border-dark-ink rounded-lg p-4 shadow-[0_3px_0_#302D26] flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7zKOzTSF7Gm_RlM-0QZHaThWYH2YFrxzOgCmHSKZ0ynehG0pToF-ozGDkt0asd76LR2Lc03BsXblU_YDtWhYeFLOKn0eeCTIsbZ4bSgTJWl9xUgtHGJsh_lKv4HOAbLaV7MCCqtaS5Rlqvks85VMOpZrlOSDPHxdVFvuis3-Mf4wSsMdGc7rsTafnjsnr00q-Wj58qzr6g_Yot1rtDj-Yy3VwZw9NyMx-QBg-0kEgJIfs9Bk" alt="Police character" class="w-14 h-14 rounded-md border-2 border-dark-ink object-cover shrink-0" data-stitch-original-src="099faa05b02023f3===../../images/role_police.jpg">
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm text-on-surface-variant uppercase block">Core Role • Required</span>
+            <input type="text" value="Police" aria-label="Police role name" class="w-full bg-surface border border-dark-ink rounded-sm px-2.5 py-1.5 font-title text-title-md text-on-surface mt-1">
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase block">Catch Points</span>
+            <div class="flex items-center gap-2 mt-1">
+              <button type="button" aria-label="Decrease Police points" class="w-11 h-11 bg-surface border-2 border-dark-ink rounded-sm flex items-center justify-center font-title text-title-md">−</button>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums w-14 text-center">1000</span>
+              <button type="button" aria-label="Increase Police points" class="w-11 h-11 bg-surface border-2 border-dark-ink rounded-sm flex items-center justify-center font-title text-title-md">+</button>
+            </div>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase block">Card Colour</span>
+            <div class="flex items-center gap-1.5 mt-1.5 justify-end">
+              <button type="button" aria-label="Forest Green" class="w-7 h-7 rounded-full bg-primary border-2 border-dark-ink ring-2 ring-dark-ink ring-offset-1"></button>
+              <button type="button" aria-label="Terracotta" class="w-7 h-7 rounded-full bg-secondary border-2 border-dark-ink"></button>
+              <button type="button" aria-label="Mustard" class="w-7 h-7 rounded-full bg-tertiary border-2 border-dark-ink"></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Role 2: Kallan -->
+      <article class="bg-surface-container-low border-2 border-dark-ink rounded-lg p-4 shadow-[0_3px_0_#302D26] flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTQbyybluH9JoGqf7rCz0EvLjp7xvJapktHcuk0fjLl1jDvWNaNCmg9WVulGRKwGUTrS1Jn3GCqij-WcmACY6JJP22YuEvYqGCNPcOvdkVUXP1Wf6Y2ExbEn-j1KEdxdFG-Qs5ocbBQ4tGhUSU47vGmLCyiDAA8auNCgvGs9wMvSKUJ-LsusJrGoQCpxl3Rpn6V6YUSjZVWZZ_26Gg_k4HHC6nEj3Mt5V9i_twYpZpqGeU7QYE" alt="Kallan character" class="w-14 h-14 rounded-md border-2 border-dark-ink object-cover shrink-0" data-stitch-original-src="3287d333ddab8b24===../../images/role_kallan.jpg">
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm text-on-surface-variant uppercase block">Core Role • Required</span>
+            <input type="text" value="Kallan" aria-label="Kallan role name" class="w-full bg-surface border border-dark-ink rounded-sm px-2.5 py-1.5 font-title text-title-md text-on-surface mt-1">
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase block">Escape Bonus</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface block mt-1">Steals all other role points</span>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase block">Card Colour</span>
+            <div class="flex items-center gap-1.5 mt-1.5 justify-end">
+              <button type="button" aria-label="Forest Green" class="w-7 h-7 rounded-full bg-primary border-2 border-dark-ink"></button>
+              <button type="button" aria-label="Terracotta" class="w-7 h-7 rounded-full bg-secondary border-2 border-dark-ink ring-2 ring-dark-ink ring-offset-1"></button>
+              <button type="button" aria-label="Mustard" class="w-7 h-7 rounded-full bg-tertiary border-2 border-dark-ink"></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Role 3: Citizen -->
+      <article class="bg-surface-container-low border-2 border-dark-ink rounded-lg p-4 shadow-[0_3px_0_#302D26] flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsUa6Ag9KvOcbRsd3AMGf6fPQp7ESxWL13LMXzJ6KsiINbTuyHGmw0du0XA1GD8Xffuzdi6UeMU4qwWULXYsavYr-UxM4r7M-GSKfNb5dRKQND0O22lIwnMOXvGuftpa8O4ys4cr_J2aE-GapCLGueldoPu1B9mahJg8cRj0Gs3R2uo4B8RNlx9IQCGK3FFwnULOFfPvlbqBfIrGzOezPDmNgo9GAFsiM9bv64MASY7B96HfNY8A" alt="Citizen character" class="w-14 h-14 rounded-md border-2 border-dark-ink object-cover shrink-0" data-stitch-original-src="5b5778fb39a1586b===../../images/role_citizen.jpg">
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm text-on-surface-variant uppercase block">Filler Role</span>
+            <input type="text" value="Citizen" aria-label="Citizen role name" class="w-full bg-surface border border-dark-ink rounded-sm px-2.5 py-1.5 font-title text-title-md text-on-surface mt-1">
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase block">Survival Points</span>
+            <div class="flex items-center gap-2 mt-1">
+              <button type="button" aria-label="Decrease Citizen points" class="w-11 h-11 bg-surface border-2 border-dark-ink rounded-sm flex items-center justify-center font-title text-title-md">−</button>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums w-14 text-center">500</span>
+              <button type="button" aria-label="Increase Citizen points" class="w-11 h-11 bg-surface border-2 border-dark-ink rounded-sm flex items-center justify-center font-title text-title-md">+</button>
+            </div>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase block">Card Colour</span>
+            <div class="flex items-center gap-1.5 mt-1.5 justify-end">
+              <button type="button" aria-label="Forest Green" class="w-7 h-7 rounded-full bg-primary border-2 border-dark-ink"></button>
+              <button type="button" aria-label="Terracotta" class="w-7 h-7 rounded-full bg-secondary border-2 border-dark-ink"></button>
+              <button type="button" aria-label="Mustard" class="w-7 h-7 rounded-full bg-tertiary border-2 border-dark-ink ring-2 ring-dark-ink ring-offset-1"></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Add Custom Role Button -->
+      <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full min-h-[48px] px-4 py-2.5 bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] active:shadow-[0_1px_0_#302D26] inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-lg">Add Custom Role</span>
+      </button>
+    </main>
+
+    <!-- Bottom Fixed CTA -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t-2 border-dark-ink px-page-margin py-3.5 z-20">
+      <a href="../player-setup/PlayerSetup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] px-6 py-3 bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_4px_0_#302D26] inline-flex items-center justify-center gap-2 font-label text-label-lg uppercase tracking-wider">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+        <span data-design-text-token="label-lg">Save Roles</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

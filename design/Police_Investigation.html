@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Police Investigation — Kallan &amp; Police</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac7b31b9f034474a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment-cream': '#F2E7D0',
+        'forest-green': '#254C3A',
+        'terracotta': '#A84F38',
+        'muted-mustard': '#D3A94E',
+        'dark-ink': '#302D26',
+        'primary': '#254C3A',
+        'on-primary': '#FBF0D8',
+        'primary-container': '#C1ECD4',
+        'on-primary-container': '#002114',
+        'secondary': '#A84F38',
+        'on-secondary': '#FFFBFF',
+        'secondary-container': '#FFDBD2',
+        'on-secondary-container': '#3C0800',
+        'tertiary': '#D3A94E',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFDEA0',
+        'on-tertiary-container': '#261A00',
+        'surface': '#F2E7D0',
+        'on-surface': '#302D26',
+        'surface-container-low': '#FBF0D8',
+        'surface-container': '#ECE1CB',
+        'surface-container-high': '#E0D4BC',
+        'on-surface-variant': '#4D4636',
+        'outline': '#7E7663',
+        'outline-variant': '#D0C6B0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'stamp': ['"Special Elite"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'stamp-md': ['14px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'stamp-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press-tactile': '100ms',
+        'card-spring': '420ms',
+        'shake-wrong': '380ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'press-tactile': '0ms',
+        'card-spring': '0ms',
+        'shake-wrong': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-tactile': 'ease-out',
+        'card-spring': 'cubic-bezier(0.22, 1.28, 0.36, 1)',
+        'shake-wrong': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=DM+Serif+Display&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col justify-between relative border-x border-outline-variant">
+
+    <!-- Header: Heading + Active Police + Countdown Timer -->
+    <header class="px-page-margin pt-5 pb-3 border-b-2 border-dark-ink bg-surface-container-low flex items-center justify-between gap-3">
+      <div>
+        <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm text-on-surface-variant uppercase block">Active Police: Arjun</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface uppercase leading-none mt-0.5">Find the Kallan!</h1>
+      </div>
+
+      <!-- Readable Countdown Timer -->
+      <div id="timerBox" class="shrink-0 px-3 py-2 rounded-md bg-tertiary-container text-on-tertiary-container border-2 border-dark-ink shadow-[0_2px_0_#302D26] flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+        <span id="countdownText" data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">00:38</span>
+      </div>
+    </header>
+
+    <!-- Main Investigation Area -->
+    <main class="flex-1 px-page-margin py-4 pb-36 flex flex-col gap-4">
+
+      <!-- Police Character Banner -->
+      <section class="bg-primary text-on-primary border-2 border-dark-ink rounded-lg p-3 shadow-[0_3px_0_#302D26] flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7zKOzTSF7Gm_RlM-0QZHaThWYH2YFrxzOgCmHSKZ0ynehG0pToF-ozGDkt0asd76LR2Lc03BsXblU_YDtWhYeFLOKn0eeCTIsbZ4bSgTJWl9xUgtHGJsh_lKv4HOAbLaV7MCCqtaS5Rlqvks85VMOpZrlOSDPHxdVFvuis3-Mf4wSsMdGc7rsTafnjsnr00q-Wj58qzr6g_Yot1rtDj-Yy3VwZw9NyMx-QBg-0kEgJIfs9Bk" alt="Police Officer Arjun" class="w-14 h-14 rounded-full border-2 border-parchment-cream object-cover shrink-0" data-stitch-original-src="099faa05b02023f3===../../images/role_police.jpg">
+        <div>
+          <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm uppercase opacity-90 block">Inspector Arjun</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary">
+            Find the Kallan before time runs out. Tap a suspect below!
+          </p>
+        </div>
+      </section>
+
+      <!-- Two-Column Suspect Grid (Remaining Players) -->
+      <section class="grid grid-cols-2 gap-3">
+        <!-- Suspect 1 -->
+        <button type="button" data-suspect="Meera" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suspect-card bg-surface-container-low border-2 border-dark-ink rounded-lg p-3 shadow-[0_3px_0_#302D26] active:translate-y-[2px] flex flex-col items-center text-center gap-2 min-h-[136px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsUa6Ag9KvOcbRsd3AMGf6fPQp7ESxWL13LMXzJ6KsiINbTuyHGmw0du0XA1GD8Xffuzdi6UeMU4qwWULXYsavYr-UxM4r7M-GSKfNb5dRKQND0O22lIwnMOXvGuftpa8O4ys4cr_J2aE-GapCLGueldoPu1B9mahJg8cRj0Gs3R2uo4B8RNlx9IQCGK3FFwnULOFfPvlbqBfIrGzOezPDmNgo9GAFsiM9bv64MASY7B96HfNY8A" alt="Meera" class="w-16 h-16 rounded-full border-2 border-dark-ink object-cover" data-stitch-original-src="5b5778fb39a1586b===../../images/role_citizen.jpg">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Meera</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap to accuse</span>
+          </div>
+        </button>
+
+        <!-- Suspect 2 -->
+        <button type="button" data-suspect="Karthik" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suspect-card bg-surface-container-low border-2 border-dark-ink rounded-lg p-3 shadow-[0_3px_0_#302D26] active:translate-y-[2px] flex flex-col items-center text-center gap-2 min-h-[136px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsUa6Ag9KvOcbRsd3AMGf6fPQp7ESxWL13LMXzJ6KsiINbTuyHGmw0du0XA1GD8Xffuzdi6UeMU4qwWULXYsavYr-UxM4r7M-GSKfNb5dRKQND0O22lIwnMOXvGuftpa8O4ys4cr_J2aE-GapCLGueldoPu1B9mahJg8cRj0Gs3R2uo4B8RNlx9IQCGK3FFwnULOFfPvlbqBfIrGzOezPDmNgo9GAFsiM9bv64MASY7B96HfNY8A" alt="Karthik" class="w-16 h-16 rounded-full border-2 border-dark-ink object-cover" data-stitch-original-src="5b5778fb39a1586b===../../images/role_citizen.jpg">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Karthik</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap to accuse</span>
+          </div>
+        </button>
+
+        <!-- Suspect 3 -->
+        <button type="button" data-suspect="Devika" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suspect-card bg-surface-container-low border-2 border-dark-ink rounded-lg p-3 shadow-[0_3px_0_#302D26] active:translate-y-[2px] flex flex-col items-center text-center gap-2 min-h-[136px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsUa6Ag9KvOcbRsd3AMGf6fPQp7ESxWL13LMXzJ6KsiINbTuyHGmw0du0XA1GD8Xffuzdi6UeMU4qwWULXYsavYr-UxM4r7M-GSKfNb5dRKQND0O22lIwnMOXvGuftpa8O4ys4cr_J2aE-GapCLGueldoPu1B9mahJg8cRj0Gs3R2uo4B8RNlx9IQCGK3FFwnULOFfPvlbqBfIrGzOezPDmNgo9GAFsiM9bv64MASY7B96HfNY8A" alt="Devika" class="w-16 h-16 rounded-full border-2 border-dark-ink object-cover" data-stitch-original-src="5b5778fb39a1586b===../../images/role_citizen.jpg">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Devika</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap to accuse</span>
+          </div>
+        </button>
+
+        <!-- Suspect 4 -->
+        <button type="button" data-suspect="Rohan" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="suspect-card bg-surface-container-low border-2 border-dark-ink rounded-lg p-3 shadow-[0_3px_0_#302D26] active:translate-y-[2px] flex flex-col items-center text-center gap-2 min-h-[136px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsUa6Ag9KvOcbRsd3AMGf6fPQp7ESxWL13LMXzJ6KsiINbTuyHGmw0du0XA1GD8Xffuzdi6UeMU4qwWULXYsavYr-UxM4r7M-GSKfNb5dRKQND0O22lIwnMOXvGuftpa8O4ys4cr_J2aE-GapCLGueldoPu1B9mahJg8cRj0Gs3R2uo4B8RNlx9IQCGK3FFwnULOFfPvlbqBfIrGzOezPDmNgo9GAFsiM9bv64MASY7B96HfNY8A" alt="Rohan" class="w-16 h-16 rounded-full border-2 border-dark-ink object-cover" data-stitch-original-src="5b5778fb39a1586b===../../images/role_citizen.jpg">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Rohan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap to accuse</span>
+          </div>
+        </button>
+
+        <!-- Suspect 5 -->
+        <button type="button" data-suspect="Ananya" class="suspect-card col-span-2 bg-surface-container-low border-2 border-dark-ink rounded-lg p-3 shadow-[0_3px_0_#302D26] active:translate-y-[2px] flex items-center justify-center gap-3 min-h-[84px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsUa6Ag9KvOcbRsd3AMGf6fPQp7ESxWL13LMXzJ6KsiINbTuyHGmw0du0XA1GD8Xffuzdi6UeMU4qwWULXYsavYr-UxM4r7M-GSKfNb5dRKQND0O22lIwnMOXvGuftpa8O4ys4cr_J2aE-GapCLGueldoPu1B9mahJg8cRj0Gs3R2uo4B8RNlx9IQCGK3FFwnULOFfPvlbqBfIrGzOezPDmNgo9GAFsiM9bv64MASY7B96HfNY8A" alt="Ananya" class="w-14 h-14 rounded-full border-2 border-dark-ink object-cover" data-stitch-original-src="5b5778fb39a1586b===../../images/role_citizen.jpg">
+          <div class="text-left">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Ananya</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap to accuse</span>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Confirmation Panel (Visible when suspect selected) -->
+    <footer id="confirmPanel" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface-container-low border-t-2 border-dark-ink px-page-margin py-4 z-30 shadow-[0_-4px_0_#302D26]">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm text-on-surface-variant uppercase block">Suspect Selected</span>
+          <p id="confirmQuestion" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Are you sure Meera is the Kallan?</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="cancelBtn" type="button" class="min-h-[48px] bg-surface text-on-surface border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] font-label text-label-lg uppercase">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="confirmBtn" type="button" class="min-h-[48px] bg-secondary text-on-secondary border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] font-label text-label-lg uppercase">
+          <span data-design-text-token="label-lg">Confirm</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let selectedSuspect = null;
+    const cards = document.querySelectorAll('.suspect-card');
+    const confirmPanel = document.getElementById('confirmPanel');
+    const confirmQuestion = document.getElementById('confirmQuestion');
+
+    function selectCard(card) {
+      cards.forEach(c => {
+        c.classList.remove('bg-tertiary-container', 'ring-2', 'ring-dark-ink');
+        c.classList.add('bg-surface-container-low');
+      });
+      card.classList.remove('bg-surface-container-low');
+      card.classList.add('bg-tertiary-container', 'ring-2', 'ring-dark-ink');
+      selectedSuspect = card.dataset.suspect;
+      confirmQuestion.textContent = `Are you sure ${selectedSuspect} is the Kallan?`;
+      confirmPanel.classList.remove('hidden');
+    }
+
+    cards.forEach(card => card.addEventListener('click', () => selectCard(card)));
+
+    document.getElementById('cancelBtn').addEventListener('click', () => {
+      cards.forEach(c => {
+        c.classList.remove('bg-tertiary-container', 'ring-2', 'ring-dark-ink');
+        c.classList.add('bg-surface-container-low');
+      });
+      confirmPanel.classList.add('hidden');
+    });
+
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      if (selectedSuspect === 'Meera') {
+        window.location.href = '../police-victory/PoliceVictory.html';
+      } else {
+        window.location.href = '../wrong-guess-police-transfer/WrongGuessPoliceTransfer.html';
+      }
+    });
+
+    // Live countdown tick
+    let secs = 38;
+    const countdownText = document.getElementById('countdownText');
+    const timerBox = document.getElementById('timerBox');
+    setInterval(() => {
+      if (secs <= 0) return;
+      secs--;
+      countdownText.textContent = '00:' + String(secs).padStart(2, '0');
+      if (secs <= 10) {
+        timerBox.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+        timerBox.classList.add('bg-secondary', 'text-on-secondary', 'animate-pulse');
+      }
+    }, 1000);
+  </script>
+
+
+</body></html>

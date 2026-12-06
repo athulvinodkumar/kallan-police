@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Main Menu — Kallan &amp; Police</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ac7b31b9f034474a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'parchment-cream': '#F2E7D0',
+        'forest-green': '#254C3A',
+        'terracotta': '#A84F38',
+        'muted-mustard': '#D3A94E',
+        'dark-ink': '#302D26',
+        'primary': '#254C3A',
+        'on-primary': '#FBF0D8',
+        'primary-container': '#C1ECD4',
+        'on-primary-container': '#002114',
+        'secondary': '#A84F38',
+        'on-secondary': '#FFFBFF',
+        'secondary-container': '#FFDBD2',
+        'on-secondary-container': '#3C0800',
+        'tertiary': '#D3A94E',
+        'on-tertiary': '#261A00',
+        'tertiary-container': '#FFDEA0',
+        'on-tertiary-container': '#261A00',
+        'surface': '#F2E7D0',
+        'on-surface': '#302D26',
+        'surface-container-low': '#FBF0D8',
+        'surface-container': '#ECE1CB',
+        'surface-container-high': '#E0D4BC',
+        'on-surface-variant': '#4D4636',
+        'outline': '#7E7663',
+        'outline-variant': '#D0C6B0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'stamp': ['"Special Elite"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'stamp-md': ['14px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'stamp-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press-tactile': '100ms',
+        'card-spring': '420ms',
+        'shake-wrong': '380ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'press-tactile': '0ms',
+        'card-spring': '0ms',
+        'shake-wrong': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press-tactile': 'ease-out',
+        'card-spring': 'cubic-bezier(0.22, 1.28, 0.36, 1)',
+        'shake-wrong': 'ease-in-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=DM+Serif+Display&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-6 relative border-x border-outline-variant">
+
+    <!-- Top Logo & Folk Stamp -->
+    <header class="flex items-center justify-between gap-3 pt-1">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full bg-primary border-2 border-dark-ink flex items-center justify-center shadow-[0_2px_0_#302D26]">
+          <span class="material-symbols-outlined text-on-primary text-[20px]" aria-hidden="true">local_police</span>
+        </div>
+        <div>
+          <span data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm text-on-surface-variant uppercase block">Kerala Party Game</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Pass &amp; Play • 1 Phone</span>
+        </div>
+      </div>
+      <span data-component-id="typography-stamp" data-component-type="typography" data-component-variant="stamp" data-design-text-token="stamp-sm" class="font-stamp text-stamp-sm bg-tertiary-container text-on-tertiary-container uppercase border-2 border-dark-ink px-2.5 py-1 rounded-sm rotate-2 inline-block">EDITION NO. 1</span>
+    </header>
+
+    <!-- Large Illustrated Kerala Village Scene -->
+    <main class="flex-1 flex flex-col justify-center gap-4 my-4">
+      <div class="relative rounded-xl border-2 border-dark-ink bg-surface-container-low p-2 shadow-[0_4px_0_#302D26]">
+        <div class="relative overflow-hidden rounded-lg border border-dark-ink">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDO_DhivgIGxfgJwrUqmWf9HXijwEVgoYyP_r_llO82a-Exxu3gqcsRHrkvsXWDBf9LHnQirKzz1ROVn0BUoNKkPbZ1uGjmYgb2f_X9Qec6-u_wToz0gON2Z9QX4jVe-rmYGBxTeONs4gZJjknAca_C2z2wPHxkBHyyr4qzuXasKecmYwIZCA5p0GB5FzpscyxdajKCbExsE-yrpMzCYBqnQ_LXvOR0RbJAh2QDnmWZcCSxlov18rqouRvyxdoQ" alt="Illustrated Kerala village with Police, Kallan, and Citizen characters" class="w-full h-[360px] object-cover object-center block" data-stitch-original-src="7a85cb3c853bc06a===../../images/kerala_village_hero.jpg">
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span class="bg-primary text-on-primary border-2 border-dark-ink rounded-full px-3 py-1 font-label text-label-sm shadow-[0_2px_0_#302D26]">
+              <span data-design-text-token="label-sm">Police</span>
+            </span>
+            <span class="bg-tertiary text-on-tertiary border-2 border-dark-ink rounded-full px-3 py-1 font-label text-label-sm shadow-[0_2px_0_#302D26]">
+              <span data-design-text-token="label-sm">Citizen</span>
+            </span>
+            <span class="bg-secondary text-on-secondary border-2 border-dark-ink rounded-full px-3 py-1 font-label text-label-sm shadow-[0_2px_0_#302D26]">
+              <span data-design-text-token="label-sm">Kallan</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Title -->
+      <div class="text-center px-2">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tracking-tight uppercase">Kallan &amp; Police</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1 text-pretty">
+          Secret roles, sharp eyes, and a village chase on one shared phone.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Thumb-Zone Actions -->
+    <footer class="flex flex-col gap-3 pb-2">
+      <!-- COMPONENT: button-primary -->
+      <a href="../player-setup/PlayerSetup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[56px] px-6 py-3.5 bg-primary text-on-primary border-2 border-dark-ink rounded-md shadow-[0_4px_0_#302D26] active:translate-y-[2px] active:shadow-[0_2px_0_#302D26] transition-transform duration-press-tactile ease-press-tactile inline-flex items-center justify-center gap-2.5 font-label text-label-lg uppercase tracking-wider">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="label-lg">Play</span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-3">
+        <!-- COMPONENT: button-secondary -->
+        <button id="howToPlayBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-[48px] px-4 py-2.5 bg-surface-container-low text-on-surface border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] active:shadow-[0_1px_0_#302D26] transition-transform duration-press-tactile ease-press-tactile inline-flex items-center justify-center gap-1.5 font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-md">How to Play</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <a href="../settings/Settings.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[48px] px-4 py-2.5 bg-surface-container-low text-on-surface border-2 border-dark-ink rounded-md shadow-[0_3px_0_#302D26] active:translate-y-[2px] active:shadow-[0_1px_0_#302D26] transition-transform duration-press-tactile ease-press-tactile inline-flex items-center justify-center gap-1.5 font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </footer>
+
+    <!-- How To Play Sheet Modal -->
+    <div id="howToPlayModal" class="hidden fixed inset-0 z-50 bg-dark-ink/60 flex items-end justify-center p-4">
+      <div class="w-full max-w-[390px] bg-surface-container-low border-2 border-dark-ink rounded-xl p-5 shadow-[0_6px_0_#302D26]">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">How to Play</h2>
+          <button id="closeRulesBtn" type="button" aria-label="Close rules" class="w-11 h-11 rounded-DEFAULT border-2 border-dark-ink bg-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <ol class="flex flex-col gap-2.5 text-body-md text-on-surface-variant mb-4">
+          <li data-design-text-token="body-md"><strong>1. Pass the phone:</strong> Each player swipes up their card in secret to see if they are Police, Kallan, or Citizen.</li>
+          <li data-design-text-token="body-md"><strong>2. Investigate:</strong> The Police reveals themselves and accuses who they think the Kallan is before time runs out.</li>
+          <li data-design-text-token="body-md"><strong>3. Score points:</strong> Catch the Kallan to win Police points. Wrong guesses pass the Police badge!</li>
+        </ol>
+        <button id="gotItBtn" type="button" class="w-full min-h-[48px] bg-primary text-on-primary border-2 border-dark-ink rounded-md font-label text-label-lg uppercase">
+          <span data-design-text-token="label-lg">Got It</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('howToPlayModal');
+    document.getElementById('howToPlayBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('closeRulesBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('gotItBtn').addEventListener('click', () => modal.classList.add('hidden'));
+  </script>
+
+
+</body></html>
