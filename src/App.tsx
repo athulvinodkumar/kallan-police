@@ -1,6 +1,11 @@
 import { MotionConfig } from 'motion/react';
-import { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { AppleIntroSplash } from './components/AppleIntroSplash';
+
+const KallanPolice3D = React.lazy(() => import('./game3d/KallanPolice3D'));
+const preload3D = () => {
+  void import('./game3d/KallanPolice3D');
+};
 import { HowToPlayModal } from './components/HowToPlayModal';
 import { CustomRoleConfigScreen } from './screens/CustomRoleConfigScreen';
 import { FinalResultsScreen } from './screens/FinalResultsScreen';
@@ -20,6 +25,7 @@ import {
   PlayerMatchStats,
   RoleConfig,
   RoundHistoryEntry,
+  RoundModifier,
   RoundOutcome,
   RoundPlayerAssignment,
   ScreenId,
@@ -33,6 +39,7 @@ import {
   DEFAULT_SETTINGS,
   resolveKallanVictory,
   resolvePoliceVictory,
+  rollRoundModifier,
 } from './utils/gameLogic';
 
 const SETTINGS_STORAGE_KEY = 'kallan_police_settings_v1';
@@ -87,9 +94,11 @@ export default function App() {
   const [roles, setRoles] = useState<RoleConfig[]>(createDefaultRoles);
   const [totalRounds, setTotalRounds] = useState<number>(5);
   const [timerSeconds, setTimerSeconds] = useState<number>(45);
+  const [modifiersEnabled, setModifiersEnabled] = useState<boolean>(true);
 
   // Active Match State
   const [currentRound, setCurrentRound] = useState<number>(1);
+  const [roundModifier, setRoundModifier] = useState<RoundModifier | null>(null);
   const [assignments, setAssignments] = useState<
     Record<string, RoundPlayerAssignment>
   >({});
@@ -176,6 +185,7 @@ export default function App() {
       KALLAN_VICTORY: 'KALLAN_VICTORY',
       ROUND_SCOREBOARD: 'SCOREBOARD',
       FINAL_RESULTS: 'POLICE_VICTORY',
+      GAME_3D: 'MENU',
     };
     soundEngine.setMood(screenToMood[screen]);
   }, [screen, showIntro]);
@@ -185,8 +195,14 @@ export default function App() {
   const citizenRole = roles.find((r) => r.type === 'citizen') ?? roles[2] ?? roles[0];
 
   const startRound = (roundNum: number, activePlayers: Player[]) => {
-    const dealt = dealRolesForRound(activePlayers, roles);
+    const nextModifier = rollRoundModifier(activePlayers.length, modifiersEnabled);
+    const dealt = dealRolesForRound(
+      activePlayers,
+      roles,
+      nextModifier?.id === 'two_kallans'
+    );
     setCurrentRound(roundNum);
+    setRoundModifier(nextModifier);
     setAssignments(dealt.assignments);
     setActivePoliceId(dealt.startingPoliceId);
     setKallanId(dealt.kallanId);
@@ -239,7 +255,8 @@ export default function App() {
         policeRole.points,
         citizenRole.points,
         kallanRole.scoringMode ?? 'steal_all',
-        totalDuration
+        totalDuration,
+        roundModifier
       );
       setPlayers(updatedPlayers);
       setRoundOutcome(outcome);
@@ -287,8 +304,15 @@ export default function App() {
     const remainingSuspectsAfterTransfer = players.filter(
       (p) => p.id !== suspectId && !nextAssignments[p.id]?.eliminatedAsWrongPolice
     );
+    const remainingKallans = remainingSuspectsAfterTransfer.filter(
+      (p) => nextAssignments[p.id]?.isKallan
+    );
 
-    if (remainingSuspectsAfterTransfer.length <= 1) {
+    if (
+      remainingSuspectsAfterTransfer.length <= 1 ||
+      (remainingSuspectsAfterTransfer.length === remainingKallans.length &&
+        remainingKallans.length > 0)
+    ) {
       bumpStat(kallanId, 'kallanEscapes');
       const { updatedPlayers, outcome } = resolveKallanVictory(
         players,
@@ -298,7 +322,8 @@ export default function App() {
         citizenRole.points,
         kallanRole,
         totalDuration,
-        'only_kallan_left'
+        'only_kallan_left',
+        roundModifier
       );
       setPlayers(updatedPlayers);
       setRoundOutcome(outcome);
@@ -346,7 +371,8 @@ export default function App() {
       citizenRole.points,
       kallanRole,
       totalDuration,
-      'timeout'
+      'timeout',
+      roundModifier
     );
     setPlayers(updatedPlayers);
     setRoundOutcome(outcome);
@@ -410,6 +436,9 @@ export default function App() {
       p.id !== activePoliceId && !assignments[p.id]?.eliminatedAsWrongPolice
   );
 
+  const effectiveTimerSeconds =
+    roundModifier?.id === 'speed_round' ? 15 : timerSeconds;
+
   const oldPolicePlayer = transferInfo
     ? players.find((p) => p.id === transferInfo.oldPoliceId) ?? players[0]
     : players[0];
@@ -426,9 +455,38 @@ export default function App() {
       {screen === 'MAIN_MENU' && (
         <MainMenuScreen
           onPlay={() => setScreen('PLAYER_SETUP')}
+          onPlay3D={() => setScreen('GAME_3D')}
+          onPreload3D={preload3D}
           onOpenHowToPlay={() => setHowToPlayOpen(true)}
           onOpenSettings={() => setScreen('SETTINGS')}
         />
+      )}
+
+      {screen === 'GAME_3D' && (
+        <Suspense
+          fallback={
+            <div className="min-h-screen w-full max-w-[430px] mx-auto bg-surface flex flex-col items-center justify-center p-6 text-center gap-3">
+              <div className="comic-panel p-5">
+                <p className="font-display text-[28px] text-on-surface">
+                  LOADING 3D TABLETOP...
+                </p>
+                <p className="font-body text-body-md text-on-surface-variant mt-1">
+                  Preparing 3D cards &amp; village pawns
+                </p>
+              </div>
+            </div>
+          }
+        >
+          <KallanPolice3D
+            initialPlayers={players}
+            roles={roles}
+            totalRounds={totalRounds}
+            timerSeconds={timerSeconds}
+            musicEnabled={settings.musicEnabled}
+            onToggleMusic={toggleQuickMusic}
+            onExitTo2D={() => setScreen('MAIN_MENU')}
+          />
+        </Suspense>
       )}
 
       {screen === 'PLAYER_SETUP' && (
@@ -462,8 +520,10 @@ export default function App() {
         <RoundConfigScreen
           totalRounds={totalRounds}
           timerSeconds={timerSeconds}
+          modifiersEnabled={modifiersEnabled}
           onUpdateRounds={setTotalRounds}
           onUpdateTimer={setTimerSeconds}
+          onToggleModifiers={() => setModifiersEnabled((prev) => !prev)}
           onBack={() => setScreen('PLAYER_SETUP')}
           onStartMatch={handleStartMatch}
         />
@@ -476,6 +536,7 @@ export default function App() {
           roles={roles}
           assignments={assignments}
           currentRound={currentRound}
+          roundModifier={roundModifier}
           animationsEnabled={settings.animationsEnabled}
           onCompleteReveal={() => setScreen('POLICE_INVESTIGATION')}
         />
@@ -485,8 +546,9 @@ export default function App() {
         <PoliceInvestigationScreen
           activePolice={activePolicePlayer}
           suspects={activeSuspects}
+          roundModifier={roundModifier}
           assignments={assignments}
-          timerSeconds={timerSeconds}
+          timerSeconds={effectiveTimerSeconds}
           animationsEnabled={settings.animationsEnabled}
           musicEnabled={settings.musicEnabled}
           onToggleMusic={toggleQuickMusic}

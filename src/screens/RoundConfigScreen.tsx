@@ -6,8 +6,10 @@ import { soundEngine } from '../utils/audio';
 interface RoundConfigScreenProps {
   totalRounds: number;
   timerSeconds: number;
+  modifiersEnabled: boolean;
   onUpdateRounds: (rounds: number) => void;
   onUpdateTimer: (seconds: number) => void;
+  onToggleModifiers: () => void;
   onBack: () => void;
   onStartMatch: () => void;
 }
@@ -17,8 +19,10 @@ const TIMER_OPTIONS = [15, 30, 45, 60];
 export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
   totalRounds,
   timerSeconds,
+  modifiersEnabled,
   onUpdateRounds,
   onUpdateTimer,
+  onToggleModifiers,
   onBack,
   onStartMatch,
 }) => {
@@ -120,6 +124,36 @@ export const RoundConfigScreen: React.FC<RoundConfigScreenProps> = ({
               );
             })}
           </div>
+        </section>
+
+        {/* Round Modifiers Toggle */}
+        <section className="comic-panel p-4 flex items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="font-title text-title-md text-on-surface">Round Twist Cards</h2>
+              <span className="font-stamp text-[10px] bg-tertiary text-on-tertiary border-2 border-dark-ink px-2 py-0.5 rounded-full uppercase">
+                NEW
+              </span>
+            </div>
+            <p className="font-body text-[13px] text-on-surface-variant mt-0.5">
+              Random events like Double Stakes, Speed Round &amp; 2 Kallans
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playTap();
+              onToggleModifiers();
+            }}
+            aria-pressed={modifiersEnabled}
+            className={`min-w-[68px] min-h-[42px] px-3 comic-btn font-label text-label-md uppercase cursor-pointer ${
+              modifiersEnabled
+                ? 'bg-primary text-on-primary'
+                : 'bg-surface text-on-surface-variant'
+            }`}
+          >
+            {modifiersEnabled ? 'ON' : 'OFF'}
+          </button>
         </section>
 
         {/* Rule Summary */}

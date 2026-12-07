@@ -8,12 +8,16 @@ import { soundEngine } from '../utils/audio';
 
 interface MainMenuScreenProps {
   onPlay: () => void;
+  onPlay3D: () => void;
+  onPreload3D?: () => void;
   onOpenHowToPlay: () => void;
   onOpenSettings: () => void;
 }
 
 export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onPlay,
+  onPlay3D,
+  onPreload3D,
   onOpenHowToPlay,
   onOpenSettings,
 }) => {
@@ -113,34 +117,63 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
               </span>
             </motion.button>
 
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 24 }}
-              onClick={() => {
-                soundEngine.playTap();
-                setOnlineNoticeOpen(true);
-              }}
-              className="w-full min-h-[60px] px-5 py-3 bg-tertiary text-on-tertiary comic-btn flex items-center justify-between gap-3 cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-[26px]" aria-hidden="true">
-                  public
-                </span>
-                <div className="text-left">
-                  <span className="font-display text-[24px] leading-none tracking-wider block">
-                    ONLINE
+            <div className="grid grid-cols-2 gap-2.5">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 24 }}
+                onClick={() => {
+                  soundEngine.playTap();
+                  setOnlineNoticeOpen(true);
+                }}
+                className="min-h-[56px] px-3.5 py-2.5 bg-tertiary text-on-tertiary comic-btn flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">
+                    public
                   </span>
-                  <span className="font-label text-label-sm opacity-85 block mt-0.5">
-                    Play with friends remotely
-                  </span>
+                  <div className="text-left min-w-0">
+                    <span className="font-display text-[21px] leading-none tracking-wider block">
+                      ONLINE
+                    </span>
+                    <span className="font-label text-[10px] opacity-85 block mt-0.5 truncate">
+                      Soon
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <span className="font-stamp text-stamp-sm bg-secondary text-on-secondary border-2 border-dark-ink px-2.5 py-0.5 rounded-sm uppercase">
-                Soon
-              </span>
-            </motion.button>
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 24 }}
+                onMouseEnter={onPreload3D}
+                onClick={() => {
+                  soundEngine.playTap();
+                  onPlay3D();
+                }}
+                className="min-h-[56px] px-3.5 py-2.5 bg-secondary text-on-secondary comic-btn flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">
+                    deployed_code
+                  </span>
+                  <div className="text-left min-w-0">
+                    <span className="font-display text-[21px] leading-none tracking-wider block">
+                      3D
+                    </span>
+                    <span className="font-label text-[10px] opacity-90 block mt-0.5 truncate">
+                      3D Tabletop
+                    </span>
+                  </div>
+                </div>
+                <span className="font-stamp text-[11px] bg-tertiary text-on-tertiary border-2 border-dark-ink px-1.5 py-0.5 rounded-sm uppercase">
+                  NEW
+                </span>
+              </motion.button>
+            </div>
           </ComicPopIn>
         </main>
 

@@ -10,13 +10,28 @@ export type ScreenId =
   | 'KALLAN_VICTORY'
   | 'ROUND_SCOREBOARD'
   | 'FINAL_RESULTS'
-  | 'SETTINGS';
+  | 'SETTINGS'
+  | 'GAME_3D';
 
 export type RoleColor = 'forest' | 'terracotta' | 'mustard';
 
 export type RoleType = 'police' | 'kallan' | 'citizen' | 'custom';
 
 export type KallanScoringMode = 'steal_all' | 'fixed';
+
+export type RoundModifierId =
+  | 'normal'
+  | 'double_stakes'
+  | 'speed_round'
+  | 'silent_round'
+  | 'two_kallans';
+
+export interface RoundModifier {
+  id: RoundModifierId;
+  title: string;
+  description: string;
+  badge: string;
+}
 
 export interface RoleConfig {
   id: string;
@@ -85,6 +100,7 @@ export interface RoundOutcome {
   citizenPointsEach: number;
   hasCustomCitizenRoles: boolean;
   kallanScoringMode: KallanScoringMode;
+  modifier?: RoundModifier | null;
 }
 
 export interface PlayerMatchStats {

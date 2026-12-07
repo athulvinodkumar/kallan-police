@@ -11,12 +11,13 @@ import {
   PoliceCrestIcon,
   QuickMuteButton,
 } from '../components/TraditionalMotifs';
-import { Player, RoundPlayerAssignment } from '../types/game';
+import { Player, RoundModifier, RoundPlayerAssignment } from '../types/game';
 import { soundEngine } from '../utils/audio';
 
 interface PoliceInvestigationScreenProps {
   activePolice: Player;
   suspects: Player[];
+  roundModifier?: RoundModifier | null;
   assignments: Record<string, RoundPlayerAssignment>;
   timerSeconds: number;
   animationsEnabled: boolean;
@@ -29,6 +30,7 @@ interface PoliceInvestigationScreenProps {
 export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps> = ({
   activePolice,
   suspects,
+  roundModifier,
   timerSeconds,
   animationsEnabled,
   musicEnabled,
@@ -37,7 +39,15 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
   onTimeout,
 }) => {
   const [selectedSuspectId, setSelectedSuspectId] = useState<string | null>(null);
+  const [showModifierBanner, setShowModifierBanner] = useState(Boolean(roundModifier));
   const [secsLeft, setSecsLeft] = useState(timerSeconds);
+
+  useEffect(() => {
+    setShowModifierBanner(Boolean(roundModifier));
+    if (!roundModifier) return;
+    const t = window.setTimeout(() => setShowModifierBanner(false), 3500);
+    return () => window.clearTimeout(t);
+  }, [roundModifier]);
   const [paused, setPaused] = useState(false);
   const timedOutRef = useRef(false);
 
@@ -147,10 +157,33 @@ export const PoliceInvestigationScreen: React.FC<PoliceInvestigationScreenProps>
               Inspector {activePolice.name}
             </span>
             <p className="font-body text-body-md text-white mt-0.5">
-              Watch their faces closely and tap the Kallan!
+              {roundModifier?.id === 'silent_round'
+                ? 'Silent Round: No talking! Watch their expressions.'
+                : 'Watch their faces closely and tap the Kallan!'}
             </p>
           </div>
         </section>
+
+        {/* Active Round Modifier Banner (auto-dismisses after 3.5s) */}
+        {roundModifier && showModifierBanner && (
+          <button
+            type="button"
+            onClick={() => setShowModifierBanner(false)}
+            className="bg-tertiary text-on-tertiary border-[2.5px] border-dark-ink rounded-2xl px-3.5 py-2 shadow-[0_3px_0_#292820] flex items-center justify-between gap-2 text-left cursor-pointer"
+          >
+            <div className="min-w-0">
+              <span className="font-stamp text-[11px] uppercase block leading-tight">
+                Twist: {roundModifier.title}
+              </span>
+              <span className="font-body text-[12px] block leading-tight">
+                {roundModifier.description}
+              </span>
+            </div>
+            <span className="font-stamp text-[10px] bg-secondary text-white border-2 border-dark-ink px-2 py-0.5 rounded-sm shrink-0">
+              {roundModifier.badge}
+            </span>
+          </button>
+        )}
 
         {/* Two-Column Suspect Grid */}
         <ComicStaggerContainer className="grid grid-cols-2 gap-3">

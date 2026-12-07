@@ -4,14 +4,16 @@ import { ComicCardBackSvg, ComicRoleCardArt } from '../components/ComicArt';
 import { IndieShell } from '../components/IndieUI';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import { getRoleColorClasses } from '../constants/assets';
-import { Player, RoleConfig, RoundPlayerAssignment } from '../types/game';
+import { Player, RoleConfig, RoundModifier, RoundPlayerAssignment } from '../types/game';
 import { soundEngine } from '../utils/audio';
+import { getInformantClue } from '../utils/gameLogic';
 
 interface SecretRoleRevealScreenProps {
   players: Player[];
   roles: RoleConfig[];
   assignments: Record<string, RoundPlayerAssignment>;
   currentRound: number;
+  roundModifier?: RoundModifier | null;
   animationsEnabled: boolean;
   onCompleteReveal: () => void;
 }
@@ -21,6 +23,7 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
   roles,
   assignments,
   currentRound,
+  roundModifier,
   animationsEnabled,
   onCompleteReveal,
 }) => {
@@ -31,6 +34,14 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
   const [holding, setHolding] = useState(false);
   const [dragY, setDragY] = useState(0);
   const [underlayVisible, setUnderlayVisible] = useState(false);
+  const [showModifierBanner, setShowModifierBanner] = useState(Boolean(roundModifier));
+
+  useEffect(() => {
+    setShowModifierBanner(Boolean(roundModifier));
+    if (!roundModifier) return;
+    const t = window.setTimeout(() => setShowModifierBanner(false), 3500);
+    return () => window.clearTimeout(t);
+  }, [roundModifier, currentRound]);
 
   const startYRef = useRef(0);
   const hideTimerRef = useRef<number | null>(null);
@@ -47,14 +58,8 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
 
   const isLastPlayer = currentIdx >= players.length - 1;
 
-  // Informant active ability: deterministic innocent player tip for this round
-  const isInformant =
-    assignment?.initialRoleName.toLowerCase().includes('informant') ?? false;
-  const informantTipPlayer = isInformant
-    ? players.find(
-        (p) => p.id !== player.id && !assignments[p.id]?.isKallan
-      ) ?? null
-    : null;
+  // Informant active ability: rich clue for this round
+  const informantClue = getInformantClue(player.id, players, assignments);
 
   useEffect(() => {
     return () => {
@@ -187,6 +192,15 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
         <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-tertiary text-on-tertiary border-2 border-dark-ink font-stamp text-stamp-sm uppercase tabular-nums shadow-[0_2px_0_#292820]">
           Round {currentRound} • Chit {currentIdx + 1} of {players.length}
         </span>
+        {roundModifier && showModifierBanner && (
+          <button
+            type="button"
+            onClick={() => setShowModifierBanner(false)}
+            className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg bg-secondary text-on-secondary border-2 border-dark-ink font-label text-[11px] uppercase shadow-[0_2px_0_#292820] cursor-pointer"
+          >
+            <strong>{roundModifier.title}:</strong> {roundModifier.description}
+          </button>
+        )}
         <div className="flex items-center justify-center gap-2.5 mt-1">
           <PlayerAvatar
             avatarIndex={player.avatarIndex}
@@ -251,15 +265,14 @@ export const SecretRoleRevealScreen: React.FC<SecretRoleRevealScreenProps> = ({
               {/* Fixed-footprint tip slot so all role cards have identical height */}
               <div
                 className={`w-full border-2 border-dark-ink rounded-lg px-3 py-1.5 text-[12px] font-body ${
-                  informantTipPlayer
+                  informantClue
                     ? 'bg-primary-container text-on-primary-container'
                     : 'bg-surface-container text-on-surface-variant'
                 }`}
               >
-                {informantTipPlayer ? (
+                {informantClue ? (
                   <>
-                    <strong>Whispered Tip:</strong> {informantTipPlayer.name} is{' '}
-                    <em>not</em> the Kallan!
+                    <strong>Whispered Tip:</strong> {informantClue}
                   </>
                 ) : assignment?.initialRoleType === 'kallan' ? (
                   <>
